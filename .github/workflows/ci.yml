@@ -1,0 +1,45 @@
+name: studio
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Bootstrap (npm deps + private ffmpeg)
+        run: bash tools/bootstrap.sh
+
+      - name: Lint skills + project templates + scenes
+        run: node studio/cli.mjs check
+
+      - name: Validate the project scaffold
+        run: node studio/cli.mjs project templates/project
+
+      - name: Frame accounting of the reference scene
+        run: node studio/cli.mjs timing studio/scenes/demo.mjs
+
+      - name: Smoke render (proxy) + delivery verification
+        run: SCALE=0.5 bash tools/build-demo.sh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-proxy
+          path: |
+            renders/demo.mp4
+            renders/demo-sheet.png
+          retention-days: 7

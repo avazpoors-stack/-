@@ -1,0 +1,19 @@
+{
+  "name": "badane-studio-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic SVG-to-video render engine for the animation pipeline (frame = f(t), no browser required).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "doctor": "node cli.mjs doctor",
+    "check": "node cli.mjs check",
+    "demo": "node cli.mjs render scenes/demo.mjs --out ../renders/demo.mp4",
+    "still": "node cli.mjs still scenes/demo.mjs --time 1.2 --out ../renders/still.png"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

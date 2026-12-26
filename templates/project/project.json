@@ -1,0 +1,32 @@
+{
+  "id": "badane-reel-01",
+  "title": "بدنه — ریل استودیو ۰۱",
+  "client": "بدنه",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "target_duration": 14.4,
+  "language": "fa",
+  "palette": {
+    "bg": "#121212",
+    "ink": "#F5F2EE",
+    "muted": "#A6A0A0",
+    "accent": "#FF6B35",
+    "gold": "#FFB800",
+    "green": "#4CD964"
+  },
+  "fonts": ["Vazirmatn"],
+  "deliverables": [
+    { "name": "master", "profile": "master", "width": 1920, "height": 1080 },
+    { "name": "youtube", "profile": "youtube", "width": 1920, "height": 1080 },
+    { "name": "reels", "profile": "reels", "width": 1080, "height": 1920, "note": "re-frame, do not squash" }
+  ],
+  "gates": {
+    "script_locked": false,
+    "style_bible_approved": false,
+    "animatic_approved": false,
+    "picture_locked": false,
+    "audio_approved": false
+  }
+}

@@ -1,0 +1,5 @@
+id,scene,seconds,shot_size,camera,action,dialogue,assets,sfx,status
+S01,title,3.4,INSERT,static,"لوگو با فنر باز می‌شود، وردمارک با تراکینگ می‌نشیند",-,logo,whoosh,animated
+S02,character,4.2,MS,push-in,"مراد از چپ وارد می‌شود، می‌ایستد، دست تکان می‌دهد","فصل یک. یک بدنه، هزار قصه.",merad|home,footsteps|cloth,animated
+S03,features,3.8,WS,static,"سه کارت با استگر جابه‌جا می‌شوند: خانه، باشگاه، رشد",-,cards,ui-pop,layout
+S04,cta,3.0,MCU,static,"مراد به دکمه اشاره می‌کند، پیل CTA پالس می‌زند","همین امروز شروع کن.",merad|cta,riser,planned

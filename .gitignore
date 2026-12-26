@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+studio/node_modules/
+.venv/
+venv/
+
+# build output — never commit frames, proxies or masters
+renders/
+out/
+*.mp4
+*.mov
+*.wav
+*.m4a
+*.png
+*.jpg
+!docs/media/*.mp4
+!docs/media/*.png
+!studio/assets/fonts/*.png
+
+# per-project working dirs (projects are scaffolded from templates/project)
+projects/*/renders/
+projects/*/frames/
+projects/*/audio/temp/
+
+# os / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+*.log

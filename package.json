@@ -1,0 +1,18 @@
+{
+  "name": "badane-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent skills + deterministic render engine for a high-quality 2D animation pipeline.",
+  "engines": { "node": ">=20" },
+  "imports": {
+    "#studio/*": "./studio/lib/*"
+  },
+  "scripts": {
+    "doctor": "node studio/cli.mjs doctor",
+    "check": "node studio/cli.mjs check",
+    "demo": "bash tools/build-demo.sh",
+    "still": "node studio/cli.mjs still studio/scenes/demo.mjs --time 1.6 --out renders/still.png"
+  },
+  "license": "MIT"
+}
