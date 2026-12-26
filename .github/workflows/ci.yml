@@ -35,6 +35,15 @@ jobs:
       - name: Smoke render (proxy) + delivery verification
         run: SCALE=0.5 bash tools/build-demo.sh
 
+      # A full render of the lesson film is ~33 min at master, so CI proves the
+      # teaching scenes *draw* at three of the hardest moments instead: a card
+      # over a scene, the board, and an answered quiz question.
+      - name: Lesson stills (story, teaching layer, quiz)
+        run: |
+          for t in 100 270 480; do
+            node studio/cli.mjs still projects/nowruz/scenes/film.mjs --time $t --out renders/nowruz-$t.png
+          done
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -42,4 +51,5 @@ jobs:
           path: |
             renders/demo.mp4
             renders/demo-sheet.png
+            renders/nowruz-*.png
           retention-days: 7
