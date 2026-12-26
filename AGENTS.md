@@ -24,6 +24,8 @@ sufficient on its own for its stage.
 | Storyboard panels, blockout, animatic, pacing | `storyboarding-and-animatics` |
 | A character that stays consistent, poses, lip-sync shapes | `rigging-vector-actors` |
 | Make a shot move, fix floaty/stiff motion, camera | `animating-scenes-in-code` |
+| Teach a grammar point in-story, grammar card, highlight, intonation | `teaching-grammar-on-screen` |
+| End-of-film quiz, pause + answer reveal, distractors | `building-quiz-scenes` |
 | Narration, casting, VO timing, mouth sync | `directing-voice-performance` |
 | Music, SFX, ducking, loudness, mix | `mixing-sound-to-spec` |
 | Render, encode, proxies, "export looks bad" | `rendering-and-encoding` |
@@ -77,7 +79,7 @@ node studio/cli.mjs sheet renders/master.mp4 --out renders/sheet.png
 README.md            overview (Persian)
 AGENTS.md            this file
 docs/                research, pipeline, tech decisions, quality bar
-skills/              10 SKILL.md packages (+ references/)
+skills/              12 SKILL.md packages (+ references/)
 studio/              render engine: cli.mjs + lib/ + scenes/ + assets/fonts
 templates/project/   scaffold: project.json, shotlist.csv, bible, scenes/main.mjs
 tools/               bootstrap.sh, build-demo.sh

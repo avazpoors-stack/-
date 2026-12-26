@@ -40,6 +40,8 @@ export const DEFAULT_COLORS = {
   eye: '#141414',
   mouth: '#7A2233',
   outline: 'none',
+  scarf: '#2F7D74',
+  scarfDark: '#256057',
 };
 
 /**
@@ -90,14 +92,22 @@ const EYES = {
   determined: { open: 0.7, brow: -0.18, tilt: -5 },
 };
 
-function head({ r, colors, expression = 'neutral', blink = 0, viseme = 'rest', mouthOpen = 1, look = [0, 0] }) {
+const shade = (hex, f = 0.78) => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex));
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => Math.max(0, Math.min(255, Math.round(c * f))));
+  return '#' + ch.map((c) => c.toString(16).padStart(2, '0')).join('');
+};
+
+function head({ r, colors, expression = 'neutral', blink = 0, viseme = 'rest', mouthOpen = 1, look = [0, 0], hijab = 'none', beard = false, faceCfg = {} }) {
   const e = EYES[expression] || EYES.neutral;
-  const eyeY = r * 0.02;
-  const gap = r * 0.34;
-  const eyeH = r * 0.17 * e.open * (1 - clamp(blink));
+  const eyeY = r * 0.02 * (faceCfg.eyeDrop ?? 1);
+  const gap = r * 0.34 * (faceCfg.eyeGap ?? 1);
+  const eyeH = r * 0.17 * e.open * (faceCfg.eyeSize ?? 1) * (1 - clamp(blink));
   const eyes = [-1, 1].map((s) =>
     eyeH > r * 0.035
-      ? ellipse({ cx: s * gap + look[0] * r * 0.06, cy: eyeY + look[1] * r * 0.05, rx: r * 0.085, ry: eyeH, fill: colors.eye })
+      ? ellipse({ cx: s * gap + look[0] * r * 0.06, cy: eyeY + look[1] * r * 0.05, rx: r * 0.085 * (faceCfg.eyeSize ?? 1), ry: eyeH, fill: colors.eye })
       : path(`M ${s * gap - r * 0.1} ${eyeY} Q ${s * gap} ${eyeY + r * 0.06} ${s * gap + r * 0.1} ${eyeY}`, {
           fill: 'none',
           stroke: colors.eye,
@@ -123,14 +133,64 @@ function head({ r, colors, expression = 'neutral', blink = 0, viseme = 'rest', m
     { fill: colors.hair },
   );
 
+  const beardShape = beard
+    ? path(
+        `M ${-r * 0.72} ${r * 0.3} Q 0 ${r * 1.05} ${r * 0.72} ${r * 0.3} Q ${r * 0.5} ${r * 0.62} 0 ${r * 0.66} Q ${-r * 0.5} ${r * 0.62} ${-r * 0.72} ${r * 0.3} Z`,
+        { fill: colors.hair, opacity: 0.92 },
+      )
+    : null;
+
+  const face = g(
+    {},
+    g({}, eyes),
+    g({}, brows),
+    xform({ y: r * 0.42, scaleY: mouthOpen, scaleX: faceCfg.mouthWidth ?? 1, origin: [0, 0] }, mouthPath(viseme, r, colors)),
+    beardShape,
+  );
+
+  // Hijab: an oval head-cover with a face opening, plus a drape that falls over
+  // the shoulders. Drawn as scarf → face → inner edge, so no skin seam can show
+  // (the same failure mode as the hair arc — see docs).
+  if (hijab === 'scarf' || hijab === 'chador') {
+    const scarf = colors.scarf || '#2F7D74';
+    const scarfDark = colors.scarfDark || '#256057';
+    const drape = hijab === 'chador' ? r * 4.4 : r * 1.22;
+    const flare = hijab === 'chador' ? r * 1.42 : r * 0.82;
+    return g(
+      {},
+      path(
+        `M ${-r * 1.08} ${r * 0.1}
+         C ${-r * 1.22} ${r * 0.6} ${-flare * 1.06} ${drape * 0.7} ${-flare} ${drape}
+         L ${flare} ${drape}
+         C ${flare * 1.06} ${drape * 0.7} ${r * 1.22} ${r * 0.6} ${r * 1.08} ${r * 0.1} Z`,
+        { fill: scarf },
+      ),
+      path(
+        `M ${-flare * 0.98} ${drape - r * 0.02} L ${flare * 0.98} ${drape - r * 0.02}`,
+        { fill: 'none', stroke: scarfDark, strokeWidth: r * 0.07, strokeLinecap: 'round', opacity: 0.75 },
+      ),
+      ellipse({ cx: 0, cy: -r * 0.04, rx: r * 1.13, ry: r * 1.17, fill: scarf }),
+      ellipse({ cx: 0, cy: r * 0.06, rx: r * 0.77, ry: r * 0.87, fill: colors.skin }),
+      ellipse({
+        cx: 0,
+        cy: r * 0.06,
+        rx: r * 0.84,
+        ry: r * 0.95,
+        fill: 'none',
+        stroke: scarfDark,
+        strokeWidth: r * 0.055,
+        opacity: 0.55,
+      }),
+      face,
+    );
+  }
+
   return g(
     {},
     el('defs', {}, clipCircle(clipId, 0, 0, r)),
     circle({ cx: 0, cy: 0, r, fill: colors.skin }),
     g({ clipPath: `url(#${clipId})` }, hair),
-    g({}, eyes),
-    g({}, brows),
-    xform({ y: r * 0.42, scaleY: mouthOpen }, mouthPath(viseme, r, colors)),
+    face,
   );
 }
 
@@ -162,6 +222,12 @@ export function actor({
   mouthOpen = 1,
   look = [0, 0],
   facing = 1,
+  hijab = 'none',          // 'none' | 'scarf' | 'chador'
+  hem = 'top',             // 'top' | 'tunic' (long top to mid-thigh) | 'coat'
+  sleeves = 'short',       // 'short' | 'long'
+  apron = null,            // apron colour for a cook / baker
+  beard = false,
+  face = {},
   opacity,
   label,
 } = {}) {
@@ -185,18 +251,42 @@ export function actor({
   const torsoW = h * 0.18;
   const armLen = h * 0.163;
   const legLen = h * 0.22;
-  const armW = h * 0.047;
+  const armW = h * 0.043;
   const legW = h * 0.062;
   const sq = squash;
 
-  const limbLine = (a, b, w, color) =>
-    path(`M ${a[0]} ${a[1]} L ${b[0]} ${b[1]}`, {
-      fill: 'none',
-      stroke: color,
-      strokeWidth: w,
-      strokeLinecap: 'round',
-      strokeLinejoin: 'round',
-    });
+  const sleeveNear = shade(c.shirt, 1.07);
+  const sleeveFar = shade(c.shirt, 0.9);
+  const lowerArmColor = sleeves === 'long' ? sleeveNear : c.skin;
+  const lowerArmFar = sleeves === 'long' ? sleeveFar : c.skin;
+  const sleeveCap = (shoulder, elbow, color, capColor) => {
+    const capLen = sleeves === 'long' ? 1 : 0.42;
+    const cap = [lerp(shoulder[0], elbow[0], capLen), lerp(shoulder[1], elbow[1], capLen)];
+    return g(
+      {},
+      limbLine(shoulder, cap, armW * 1.06, capColor),
+      circle({ cx: cap[0], cy: cap[1], r: armW * 0.53, fill: capColor }),
+    );
+  };
+  const seamW = h * 0.0042;
+  const limbLine = (a, b, w, color, outline) =>
+    g(
+      {},
+      path(`M ${a[0]} ${a[1]} L ${b[0]} ${b[1]}`, {
+        fill: 'none',
+        stroke: outline === false ? color : outline || shade(color, 0.9),
+        strokeWidth: w + seamW * 2,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+      }),
+      path(`M ${a[0]} ${a[1]} L ${b[0]} ${b[1]}`, {
+        fill: 'none',
+        stroke: color,
+        strokeWidth: w,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+      }),
+    );
 
   const hipL = [-torsoW * 0.22 + hipShift, hipY];
   const hipR = [torsoW * 0.22 + hipShift, hipY];
@@ -209,11 +299,11 @@ export function actor({
   const armRb = limb(shoulderR, armR.a1, armLen, armR.a2, armLen);
 
   const torso = path(
-    `M ${-torsoW * 0.5} ${shoulderY + torsoW * 0.06}
+    `M ${-torsoW * 0.46} ${shoulderY + torsoW * 0.06}
      C ${-torsoW * 0.56} ${lerp(shoulderY, hipY, 0.5)} ${-torsoW * 0.42} ${hipY - torsoW * 0.04} ${-torsoW * 0.44} ${hipY}
      L ${torsoW * 0.44} ${hipY}
-     C ${torsoW * 0.42} ${hipY - torsoW * 0.04} ${torsoW * 0.56} ${lerp(shoulderY, hipY, 0.5)} ${torsoW * 0.5} ${shoulderY + torsoW * 0.06}
-     Q 0 ${shoulderY - torsoW * 0.2} ${-torsoW * 0.5} ${shoulderY + torsoW * 0.06} Z`,
+     C ${torsoW * 0.42} ${hipY - torsoW * 0.04} ${torsoW * 0.54} ${lerp(shoulderY, hipY, 0.5)} ${torsoW * 0.46} ${shoulderY + torsoW * 0.06}
+     Q 0 ${shoulderY - torsoW * 0.22} ${-torsoW * 0.46} ${shoulderY + torsoW * 0.06} Z`,
     { fill: c.shirt },
   );
 
@@ -229,6 +319,10 @@ export function actor({
     },
     g(
       {},
+      sleeveCap(shoulderL, armLb.mid, sleeveFar, sleeveFar),
+      limbLine(shoulderL, armLb.mid, armW, sleeveFar, shade(sleeveFar, 0.8)),
+      limbLine(armLb.mid, armLb.end, armW * 0.92, lowerArmFar, shade(sleeveFar, 0.8)),
+      circle({ cx: armLb.end[0], cy: armLb.end[1], r: armW * 0.88, fill: c.skin }),
       // legs behind the torso
       limbLine(hipL, legLb.mid, legW, c.pants),
       limbLine(legLb.mid, legLb.end, legW * 0.9, c.pants),
@@ -243,10 +337,35 @@ export function actor({
           fill: c.shoe,
         }),
       ),
+      hem !== 'top'
+        ? path(
+            `M ${-torsoW * 0.52} ${shoulderY}
+             L ${-torsoW * 0.56} ${hipY + h * 0.155}
+             Q 0 ${hipY + h * 0.2} ${torsoW * 0.56} ${hipY + h * 0.155}
+             L ${torsoW * 0.46} ${shoulderY + torsoW * 0.04}
+             Q 0 ${shoulderY - torsoW * 0.22} ${-torsoW * 0.46} ${shoulderY + torsoW * 0.04} Z`,
+            { fill: c.shirt },
+          )
+        : null,
+      hem !== 'top'
+        ? path(
+            `M ${-torsoW * 0.53} ${hipY + h * 0.148} Q 0 ${hipY + h * 0.192} ${torsoW * 0.53} ${hipY + h * 0.148}`,
+            { fill: 'none', stroke: c.shirtDark, strokeWidth: h * 0.008, opacity: 0.7 },
+          )
+        : null,
+      apron
+        ? g({},
+            path(
+              `M ${-torsoW * 0.42} ${hipY + h * 0.012} L ${torsoW * 0.42} ${hipY + h * 0.012}`,
+              { fill: 'none', stroke: apron, strokeWidth: h * 0.018, strokeLinecap: 'round', opacity: 0.9 },
+            ),
+            path(
+            `M ${-torsoW * 0.3} ${shoulderY + h * 0.10} L ${-torsoW * 0.38} ${hipY + h * 0.11} Q 0 ${hipY + h * 0.15} ${torsoW * 0.38} ${hipY + h * 0.11} L ${torsoW * 0.3} ${shoulderY + h * 0.10} Z`,
+            { fill: apron },
+            ),
+          )
+        : null,
       // far arm (behind torso), torso, neck, head, near arm
-      limbLine(shoulderL, armLb.mid, armW, c.shirtDark),
-      limbLine(armLb.mid, armLb.end, armW * 0.92, c.shirtDark),
-      circle({ cx: armLb.end[0], cy: armLb.end[1], r: armW * 0.55, fill: c.skin }),
       torso,
       path(`M ${-torsoW * 0.16} ${shoulderY} L ${torsoW * 0.16} ${shoulderY}`, {
         fill: 'none',
@@ -254,11 +373,26 @@ export function actor({
         strokeWidth: h * 0.012,
         strokeLinecap: 'round',
       }),
-      rect({ x: -h * 0.026, y: headCY + headR * 0.85, width: h * 0.052, height: shoulderY - headCY - headR * 0.85 + h * 0.012, fill: c.skin }),
-      xform({ y: headCY, rotate: headTilt, origin: [0, headR * 0.9] }, head({ r: headR, colors: c, expression, blink, viseme, mouthOpen, look })),
-      limbLine(shoulderR, armRb.mid, armW, c.shirt),
-      limbLine(armRb.mid, armRb.end, armW * 0.92, c.shirt),
-      circle({ cx: armRb.end[0], cy: armRb.end[1], r: armW * 0.55, fill: c.skin }),
+      hijab === 'none'
+        ? rect({ x: -h * 0.026, y: headCY + headR * 0.85, width: h * 0.052, height: shoulderY - headCY - headR * 0.85 + h * 0.012, fill: c.skin })
+        : null,
+      xform({ y: headCY, rotate: headTilt, origin: [0, headR * 0.9] }, head({ r: headR, colors: c, expression, blink, viseme, mouthOpen, look, hijab, beard, faceCfg: face })),
+      limbLine(shoulderR, armRb.mid, armW, lowerArmColor, sleeves === 'long' ? shade(lowerArmColor, 0.74) : null),
+      sleeveCap(shoulderR, armRb.mid, lowerArmColor, sleeveNear),
+      limbLine(armRb.mid, armRb.end, armW * 0.92, lowerArmColor, sleeves === 'long' ? shade(lowerArmColor, 0.74) : null),
+      sleeves === 'long'
+        ? path(`M ${armRb.end[0] - armW * 0.32} ${armRb.end[1]} L ${armRb.end[0] + armW * 0.32} ${armRb.end[1]}`, {
+            fill: 'none',
+            stroke: c.shirtDark,
+            strokeWidth: h * 0.005,
+            strokeLinecap: 'round',
+            opacity: 0.8,
+          })
+        : null,
+      ellipse({ cx: armRb.end[0] + armW * 0.12, cy: armRb.end[1] + armW * 0.2, rx: armW * 0.74, ry: armW * 0.6, fill: '#000', opacity: 0.09 }),
+      circle({ cx: armRb.end[0], cy: armRb.end[1], r: armW * 0.9, fill: c.skin }),
+      circle({ cx: armRb.end[0] + armW * 0.52, cy: armRb.end[1] - armW * 0.16, r: armW * 0.3, fill: c.skin }),
+
       label ? text({ x: 0, y: -h * 1.06, size: Math.round(h * 0.05), fill: '#888', rtl: false, children: label }) : null,
     ),
   );
@@ -270,8 +404,8 @@ export function actor({
 
 export const poses = {
   idle: (t = 0) => ({
-    armL: { a1: 9 + Math.sin(t * 1.4) * 2, a2: 7 },
-    armR: { a1: -7 + Math.sin(t * 1.1 + 1) * 2, a2: -9 },
+    armL: { a1: 16 + Math.sin(t * 1.4) * 2, a2: 10 },
+    armR: { a1: -14 + Math.sin(t * 1.1 + 1) * 2, a2: -12 },
     legL: { a1: -3, a2: 0 },
     legR: { a1: 3, a2: 0 },
     bob: Math.sin(t * 1.6) * 4,

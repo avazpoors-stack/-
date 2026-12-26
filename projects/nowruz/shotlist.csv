@@ -1,0 +1,27 @@
+id,scene,seconds,shot_size,camera,action,dialogue,assets,sfx,status
+S01a,1,18,WS,static,سارا کنار پنجرهٔ اتاقش می‌ایستد؛ نور صبح روی زمین می‌افتد.,راوی: هر سال خانواده‌ی من نوروز را جشن می‌گیرند.,"sara,room,hyacinth",,approved
+S01b,1,20,MS,push-in,سارا به سنبل روی طاقچه نگاه می‌کند و لبخند می‌زند.,سارا: خانه‌ی ما بوی سنبل دارد. من این هفته را دوست دارم.,"sara,hyacinth",,approved
+S01c,1,20,MCU,static,صدای مادر از آشپزخانه می‌آید؛ سارا سر می‌چرخاند.,مادر: سارا! صبحانه آماده است! / سارا: می‌آیم مامان!,sara,,approved
+S02a,2,24,MS,static,مادر سبزی‌پلو می‌پزد؛ بخار از قابلمه بلند می‌شود. سارا وارد می‌شود.,سارا: امروز در کلاس باید درباره‌ی نوروز انگلیسی حرف بزنیم.,"mother,sara,kitchen,steam",,approved
+S02b,2,22,MCU,push-in,سارا جملهٔ انگلیسی را می‌گوید و اشتباه می‌کند؛ حباب گفتار قرمز می‌شود.,سارا: My mother cook sabzi polo.,"sara,bubble-bad,chip-cook",,approved
+S02c,2,26,MCU,static,مادر برمی‌گردد و شکل درست را می‌گوید؛ حباب سبز می‌شود.,مادر: برای مادرت «cooks». / سارا: cooks!,"mother,sara,bubble-good,chip-cooks",,approved
+S02d,2,24,MS,static,کارت قانون سوم‌شخص مفرد روی تصویر می‌آید؛ صدا سارا را تکرار می‌کند.,آموزگار: وقتی دربارهٔ «او» حرف می‌زنیم، فعل s می‌گیرد.,grammar-card,,approved
+S03a,3,26,WS,static,آموزگار پشت تخته «Do you like …?» را می‌نویسد.,"آموزگار: Do you like haft-sin, Sara? / سارا: بله، خیلی!","teacher,sara,alex,classroom",,approved
+S03b,3,24,MS,push-in,الکس دستش را بالا می‌برد و پرسش را با does می‌سازد.,الکس: Does you like haft-sin?,"alex,bubble-bad,chip",,approved
+S03c,3,22,MS,static,آموزگار پرسش را درست تکرار می‌کند؛ کارت do/does می‌آید.,آموزگار: «you» با «do» می‌آید، نه «does».,"teacher,grammar-card",,approved
+S03d,3,32,MCU,static,الکس پرسش را درست می‌گوید؛ فلش آهنگ صعودی زیر جمله کشیده می‌شود.,الکس: Do you like haft-sin? / آموزگار: صدا در پایان بالا می‌رود.,"alex,intonation-card",,approved
+S04a,4,22,MS,static,آموزگار کنار تخته می‌ایستد؛ کارت اول: حال ساده چه وقت؟,آموزگار: برای کاری که هر روز یا هر سال تکرار می‌شود.,"teacher,grammar-card",,approved
+S04b,4,22,MS,static,کارت دوم: منفی با don’t / doesn’t.,آموزگار: برای «نه» گفتن، don’t یا doesn’t پیش از فعل می‌آید.,grammar-card,,approved
+S04c,4,20,MS,static,کارت سوم: صفت‌های ملکی با مثال‌های خود داستان.,آموزگار: صفت ملکی می‌گوید چیز مالِ کیست.,grammar-card,,approved
+S04d,4,20,MCU,static,مکث خواندن: کارت می‌ماند، حلقهٔ «بخوان» بسته می‌شود.,-,"hold-ring,intonation-card",,approved
+S05a,5,20,WS,static,همه دور سفرهٔ هفت‌سین در حیاط جمع می‌شوند.,مادر: سفره آماده است! / همه: نوروز مبارک!,"sara,mother,alex,yard,haft-sin",,approved
+S05b,5,18,MS,static,الکس پرسش تازه‌آموخته را می‌پرسد و پاسخ کوتاه می‌گیرد.,"الکس: Do you like Nowruz? / سارا: Yes, I do!","alex,sara,bubble-good",,approved
+S05c,5,20,MS,static,مادر دربارهٔ الکس می‌پرسد؛ صفت‌های ملکی در گفتار می‌آیند.,"مادر: Does Alex like sabzi polo? / الکس: Yes, he does.","mother,alex",,approved
+S05d,5,18,MCU,static,سارا اشیای سفره را با صفت ملکی نام می‌برد؛ عنوان «نوروز مبارک».,سارا: این سبزهٔ من است… سفرهٔ ما کنار پنجره است.,"sara,haft-sin",,approved
+S06a,6,7,MS,static,آموزگار آزمون را معرفی می‌کند؛ صفحه تاریک می‌شود.,آموزگار: وقت آزمون است.,teacher,,approved
+S06b,6,14.4,MS,static,پرسش ۱: جای خالی با go / goes.,-,quiz-card,,approved
+S06c,6,14.4,MS,static,پرسش ۲: do یا does در پرسش بله‌خیر.,-,quiz-card,,approved
+S06d,6,14.4,MS,static,پرسش ۳: منفی درست با doesn’t.,-,quiz-card,,approved
+S06e,6,14.4,MS,static,پرسش ۴: صفت ملکی my.,-,quiz-card,,approved
+S06f,6,14.4,MS,static,"پرسش ۵: پاسخ کوتاه Yes, she does.",-,quiz-card,,approved
+S06g,6,7,MS,static,کارت پایانی «آفرین» با جمع‌بندی هر سه هدف.,-,outro,,approved

@@ -26,6 +26,8 @@ node studio/cli.mjs check               # اعتبارسنجی همهٔ اسکی
 
 فیلم مرجع کامل (۱۴.۴ ثانیه، ۱۰۸۰p، با صدا): [`docs/media/demo.mp4`](docs/media/demo.mp4)
 
+![قاب‌های فیلم مرجع](docs/media/demo-sheet.png)
+
 یک پروژهٔ تازه:
 
 ```bash
@@ -36,7 +38,7 @@ node studio/cli.mjs render projects/my-film/scenes/main.mjs --out renders/animat
 
 ---
 
-## ۱۰ اسکیل، به ترتیب خط تولید
+## ۱۲ اسکیل، به ترتیب خط تولید
 
 | # | اسکیل | کار | گیت |
 |---|---|---|---|
@@ -46,6 +48,8 @@ node studio/cli.mjs render projects/my-film/scenes/main.mjs --out renders/animat
 | ۳ | [`storyboarding-and-animatics`](skills/storyboarding-and-animatics/SKILL.md) | پنل، بلوک‌اوت، انیماتیک با صدای موقت | G3 |
 | ۴ | [`rigging-vector-actors`](skills/rigging-vector-actors/SKILL.md) | ریگ وکتوری، ژست‌ها، ویزم‌ها، کنترل «آن‌مدل» | — |
 | ۵ | [`animating-scenes-in-code`](skills/animating-scenes-in-code/SKILL.md) | انیمیشن به‌صورت تابع خالص زمان، ۱۲ اصل، دوربین | G4 |
+| ۵٫۱ | [`teaching-grammar-on-screen`](skills/teaching-grammar-on-screen/SKILL.md) | خطا ← اصلاح در همان حباب ← نام‌گذاری قانون ← کاربرد؛ کارت با هایلایت اندازه‌گیری‌شده | G4b |
+| ۵٫۲ | [`building-quiz-scenes`](skills/building-quiz-scenes/SKILL.md) | زمان‌بندی آزمون، مکث دیده‌شدنی، گزینه‌های خطاسنج | G4c |
 | ۶ | [`directing-voice-performance`](skills/directing-voice-performance/SKILL.md) | کستینگ صدا، متن گفتاری، مارک‌های لیپ‌سینک | — |
 | ۷ | [`mixing-sound-to-spec`](skills/mixing-sound-to-spec/SKILL.md) | داکینگ، ‎−14 LUFS، مستر صدا | G5 |
 | ۸ | [`rendering-and-encoding`](skills/rendering-and-encoding/SKILL.md) | رندر، فشرده‌سازی H.264، پروکسی، کانتکت‌شیت | — |
@@ -54,6 +58,27 @@ node studio/cli.mjs render projects/my-film/scenes/main.mjs --out renders/animat
 هر اسکیل: یک `SKILL.md` زیر ۵۰۰ خط + منابع یک‌سطحی (`references/`) که فقط وقت لازم
 بارگذاری می‌شوند. توضیحات frontmatter انگلیسی است (تریگر بهتر برای عامل)، محتوای
 پروژه فارسی.
+
+---
+
+## نمونهٔ واقعی: کتاب → انیمیشن آموزشی
+
+پوشهٔ [`projects/nowruz/`](projects/nowruz/README.md) یک درس کامل از Prospect 3 (درس ۳) است:
+شش صحنه، ۲۶ نما، ۵۰۴ ثانیه، با چهار موتور روی هم:
+
+| موتور | چه می‌کند | کد |
+|---|---|---|
+| Story | لوکیشن، شخصیت، حرکت، گفتار | `studio/lib/sets.mjs` + `studio/lib/rig.mjs` |
+| Grammar | خطا در داستان ← اصلاح در همان حباب ← نام‌گذاری قانون ← کاربرد در صحنهٔ بعد | `studio/lib/teach.mjs` |
+| Visual Teaching | کارت قانون، هایلایت اندازه‌گیری‌شدهٔ واژه، فلش آهنگ صعودی، مکث خواندن | `studio/lib/teach.mjs` + `studio/lib/metrics.mjs` |
+| Quiz | پنج پرسش با مکث محاسبه‌شده و نمایش پاسخ | `studio/lib/teach.mjs` (`quizCard`, `quizBeat`) |
+
+| کارت قانون در صحنه | آزمون با مکث و پاسخ |
+|---|---|
+| ![کارت گرامر](docs/media/nowruz-card.png) | ![آزمون](docs/media/nowruz-quiz.png) |
+
+قاعدهٔ مرکزی: جملهٔ انگلیسی روی صفحه هرگز با تخمین چیده نمی‌شود.
+`metrics.mjs` عرض واقعی واژه را از جدول فونت می‌خواند، پس خط زیر `does` دقیقاً زیر `does` می‌نشیند.
 
 ---
 

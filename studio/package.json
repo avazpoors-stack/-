@@ -14,6 +14,7 @@
     "still": "node cli.mjs still scenes/demo.mjs --time 1.2 --out ../renders/still.png"
   },
   "dependencies": {
-    "@resvg/resvg-js": "2.6.2"
+    "@resvg/resvg-js": "2.6.2",
+    "opentype.js": "^1.3.4"
   }
 }

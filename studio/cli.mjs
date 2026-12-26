@@ -332,13 +332,24 @@ async function check() {
   for (const f of ['project.json', 'shotlist.csv', 'bible/style-bible.md']) {
     if (!fs.existsSync(path.join(tpl, f))) errors.push(`templates/project: missing ${f}`);
   }
-  try {
-    const loaded = loadProject(tpl);
-    const v = validateProject(loaded);
-    for (const e of v.errors) errors.push(`templates/project · ${e}`);
-    for (const w of v.warnings) warnings.push(`templates/project · ${w}`);
-  } catch (e) {
-    errors.push(`templates/project: ${e.message}`);
+  // every real project in projects/ is a gate too: a shot list whose seconds no
+  // longer add up to the target is the cheapest defect to catch and the most
+  // expensive one to find after the mix.
+  const projectsDir = path.join(REPO_ROOT, 'projects');
+  const projectDirs = fs.existsSync(projectsDir)
+    ? fs.readdirSync(projectsDir, { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => `projects/${d.name}`)
+    : [];
+  for (const dir of ['templates/project', ...projectDirs]) {
+    const target = path.join(REPO_ROOT, dir);
+    if (!fs.existsSync(path.join(target, 'project.json'))) continue;
+    try {
+      const loaded = loadProject(target);
+      const v = validateProject(loaded);
+      for (const e of v.errors) errors.push(`${dir} · ${e}`);
+      for (const w of v.warnings) warnings.push(`${dir} · ${w}`);
+    } catch (e) {
+      errors.push(`${dir}: ${e.message}`);
+    }
   }
 
   // docs must not contain dead relative links

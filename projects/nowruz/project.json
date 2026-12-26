@@ -1,0 +1,43 @@
+{
+  "id": "nowruz-magic-p3l3",
+  "title": "جادوی نوروز",
+  "client": "Prospect 3 — درس ۳",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "target_duration": 504,
+  "language": "fa",
+  "audience": "دانش‌آموز پایهٔ نهم، سطح A1+/A2",
+  "learning_objectives": [
+    "حال ساده برای عادت‌ها و کارهای تکراری",
+    "s سوم‌شخص مفرد در جملهٔ مثبت",
+    "do / does در پرسش بله‌خیر و پاسخ کوتاه",
+    "don’t / doesn’t در جملهٔ منفی",
+    "صفت‌های ملکی: my, your, his, her, our, their",
+    "آهنگ صعودی در پرسش بله‌خیر"
+  ],
+  "palette": {
+    "bg": "#1B2030",
+    "ink": "#13161C",
+    "paper": "#FBF7EF",
+    "accent": "#FF6B35",
+    "gold": "#FFB800",
+    "green": "#4CD964",
+    "wall": "#F1DCC0",
+    "floor": "#D3A876"
+  },
+  "fonts": ["Vazirmatn"],
+  "deliverables": [
+    { "name": "master", "profile": "master", "width": 1920, "height": 1080 },
+    { "name": "youtube", "profile": "youtube", "width": 1920, "height": 1080 },
+    { "name": "class-proxy", "profile": "review", "width": 960, "height": 540, "note": "برای بازبینی سریع معلم" }
+  ],
+  "gates": {
+    "script_locked": true,
+    "style_bible_approved": true,
+    "animatic_approved": true,
+    "picture_locked": false,
+    "audio_approved": false
+  }
+}
