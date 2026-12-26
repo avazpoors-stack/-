@@ -149,7 +149,7 @@ const shots = [
           actor({
             x,
             y: 877,
-            height: 700,
+            height: 662,
             pose,
             expression: waveT > 0.2 ? 'happy' : 'neutral',
             blink,
