@@ -196,7 +196,7 @@ export const GESTURES = {
     const c = Math.cos(p * Math.PI * 6);
     const s = Math.sin(p * Math.PI * 6);
     return {
-      armR: { a1: 26 + c * 5, a2: -22 + s * 10 },
+      armR: { a1: 28 + c * 4, a2: 10 + s * 9 },
       armL: { a1: -14, a2: 10 },
       headTilt: 4,
     };

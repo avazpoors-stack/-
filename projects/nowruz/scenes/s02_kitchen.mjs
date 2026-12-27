@@ -30,8 +30,8 @@ const T = {
 
 const mother = performance({
   style: 'mother',
-  x: 400,
-  y: 1000,
+  x: 432,
+  y: 1016,
   seed: 1.2,
   gestures: [
     { at: 0, dur: 20.5, type: 'stir', fade: 0.4 },
@@ -71,7 +71,7 @@ const sara = performance({
   lines: [
     { at: 3.2, to: 10.6, text: 'مامان، امروز در کلاس باید درباره‌ی نوروز انگلیسی حرف بزنیم.' },
     { at: 12.4, to: 16.0, text: 'My mother cook sabzi polo.' },
-    { at: 21.6, to: 29.4, text: 'درست بود؟' },
+    { at: 21.6, to: 24.4, text: 'درست بود؟' },
     { at: 56.4, to: 64.0, text: 'My mother cooks sabzi polo every Nowruz.' },
     { at: 92.0, to: 95.0, text: 'دارم می‌روم! امروز روز خوبی است.' },
   ],
@@ -102,8 +102,8 @@ const sara = performance({
 export default function s02(t, offset = 0) {
   const lt = t;
 
-  const behind = mother.draw(lt);
-  const front = sara.draw(lt);
+  const behind = '';
+  const front = g({}, mother.draw(lt), sara.draw(lt));
 
   const bubbleVisible = lt > T.wrong - 0.4 && lt < T.card - 0.3;
   const corrected = lt >= T.fixChip;
@@ -157,15 +157,15 @@ export default function s02(t, offset = 0) {
     fix,
     line(lt, { text: 'مامان، امروز در کلاس باید درباره‌ی نوروز انگلیسی حرف بزنیم.', name: 'سارا', from: 3.2, to: 10.6, y: 900, w: 1240 }),
     line(lt, { text: 'خوب است! یک جمله بگو.', name: 'مادر', from: 10.8, to: 13.4, x: 420, y: 900, w: 760 }),
-    line(lt, { text: 'My mother cook sabzi polo. … درست بود؟', name: 'سارا', from: 21.6, to: 29.4, y: 900, w: 1240 }),
+    line(lt, { text: 'My mother cook sabzi polo. … درست بود؟', name: 'سارا', from: 21.6, to: 24.4, y: 900, w: 1240 }),
     line(lt, { text: 'تقریباً! «cook» برای من است، برای مادرت «cooks» است.', name: 'مادر', from: 24.8, to: 30.6, y: 900, w: 1240, size: 36 }),
-    lt > T.card
+    lt > T.card + 1.2
       ? caption({
           x: 150,
           y: 880,
           w: 900,
           size: 34,
-          opacity: clamp(norm(lt, T.card, T.card + 0.6)) * (1 - clamp(norm(lt, T.drill - 2, T.drill - 1.4))),
+          opacity: clamp(norm(lt, T.card + 1.2, T.card + 1.8)) * (1 - clamp(norm(lt, T.drill - 2, T.drill - 1.4))),
           name: 'آموزگار',
           children: 'وقتی دربارهٔ «او» حرف می‌زنیم، فعل s می‌گیرد.',
         })

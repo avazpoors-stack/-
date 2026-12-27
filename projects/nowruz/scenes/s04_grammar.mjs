@@ -71,7 +71,7 @@ const teacher = performance({
     { at: 33.4, to: 43.4, text: 'doesn’t برای he و she و it است؛ s از فعل به does می‌رود.' },
     { at: 46.0, to: 55.4, text: 'صفت ملکی می‌گوید چیز مالِ کیست: my، your، her، our.' },
     { at: 63.0, to: 69.0, text: 'حالا یک نفس بکشید و همان جمله‌ها را یک بار بخوانید.' },
-    { at: 69.6, to: 76.4, text: 'و در پرسش بله/خیر، صدا بالا می‌رود.' },
+    { at: 69.6, to: 75.0, text: 'و در پرسش بله/خیر، صدا بالا می‌رود.' },
     { at: 76.0, to: 82.6, text: 'حالا برویم سر سفره؛ زنگ خورد.' },
   ],
   gestures: [
@@ -143,7 +143,7 @@ export default function s04(t, offset = 0) {
     line(lt, { text: 'doesn’t برای he و she و it است؛ s از فعل به does می‌رود.', name: 'آموزگار', from: 33.4, to: 43.4, y: 930, w: 1240, size: 34 }),
     line(lt, { text: 'صفت ملکی می‌گوید چیز مالِ کیست: my، your، her، our …', name: 'آموزگار', from: 46.0, to: 55.4, y: 930, w: 1240, size: 34 }),
     line(lt, { text: 'حالا یک نفس بکشید و همان جمله‌ها را یک بار بخوانید.', name: 'آموزگار', from: 63.0, to: 69.0, y: 930, w: 1240, size: 34 }),
-    line(lt, { text: 'و در پرسش بله/خیر، صدا بالا می‌رود.', name: 'آموزگار', from: 69.6, to: 76.4, y: 930, w: 1240, size: 34 }),
+    line(lt, { text: 'و در پرسش بله/خیر، صدا بالا می‌رود.', name: 'آموزگار', from: 69.6, to: 75.0, y: 930, w: 1240, size: 34 }),
     lt > T.close ? g({ opacity: clamp(norm(lt, T.close, T.close + 0.6)) }, line(lt, { text: 'حالا برویم سر سفره؛ زنگ خورد.', name: 'آموزگار', from: 75.2, to: 82.6, y: 930, w: 1240, size: 36 })) : null,
     grade({ warm: 0.05, vig: 0.4 }),
   ];

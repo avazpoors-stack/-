@@ -55,7 +55,7 @@ const teacher = performance({
     { at: 6.0, dur: 1.8, fromX: 420, toX: 330 },
   ],
   lines: [
-    { at: 3.0, to: 9.6, text: 'امروز دربارهٔ نوروز انگلیسی حرف می‌زنیم.' },
+    { at: 3.2, to: 7.8, text: 'امروز دربارهٔ نوروز انگلیسی حرف می‌زنیم.' },
     { at: 8.0, to: 13.6, text: 'Do you like haft-sin, Sara?' },
     { at: 22.8, to: 25.4, text: 'البته، بپرس.' },
     { at: 31.4, to: 38.4, text: 'دقت کنید؛ you با do می‌آید، نه با does.' },
@@ -204,24 +204,13 @@ export default function s03(t, offset = 0) {
     bubble,
     chip,
     into,
-    line(lt, { text: 'امروز دربارهٔ نوروز انگلیسی حرف می‌زنیم.', name: 'آموزگار', from: 3, to: 9.6, y: 900, w: 1180 }),
+    line(lt, { text: 'امروز دربارهٔ نوروز انگلیسی حرف می‌زنیم.', name: 'آموزگار', from: 3.2, to: 7.8, y: 900, w: 1180 }),
     line(lt, { text: 'Do you like haft-sin, Sara?', name: 'آموزگار', from: T.askSara, to: T.askSara + 5.6, y: 900, w: 1180 }),
     line(lt, { text: 'بله، خیلی!', name: 'سارا', from: 14.2, to: 18.0, y: 900, w: 1180 }),
     line(lt, { text: 'خانم، من می‌توانم بپرسم؟', name: 'الکس', from: 18.8, to: 22.6, y: 900, w: 1180 }),
     line(lt, { text: 'البته، بپرس.', name: 'آموزگار', from: 22.8, to: 25.4, y: 900, w: 1180 }),
     line(lt, { text: 'دقت کنید؛ «you» با «do» می‌آید، نه با «does».', name: 'آموزگار', from: 31.4, to: 38.4, y: 900, w: 1240, size: 36 }),
     line(lt, { text: 'Do you like haft-sin?', name: 'الکس', from: T.alexRight + 0.6, to: T.alexRight + 4.6, y: 900, w: 1180 }),
-    lt > T.doesShe
-      ? caption({
-          x: 150,
-          y: 880,
-          w: 1000,
-          size: 34,
-          opacity: clamp(norm(lt, T.doesShe, T.doesShe + 0.5)) * (1 - clamp(norm(lt, T.drill - 0.6, T.drill))),
-          name: 'آموزگار',
-          children: 'و دربارهٔ سارا؟ «Does she like it?» — بله، she does.',
-        })
-      : null,
     drillLine ? caption({ x: 900, y: 760, w: 900, size: 40, name: 'آموزگار', children: drillLine }) : null,
     lt >= T.summary
       ? g({ opacity: clamp(norm(lt, T.summary, T.summary + 0.6)) }, caption({ x: 150, y: 880, w: 1240, size: 36, name: 'آموزگار', children: 'در پرسش بله/خیر، صدا در پایان بالا می‌رود. ↗' }))
