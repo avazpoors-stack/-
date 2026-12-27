@@ -63,12 +63,13 @@ node studio/cli.mjs render projects/my-film/scenes/main.mjs --out renders/animat
 
 ## نمونهٔ واقعی: کتاب → انیمیشن آموزشی
 
-پوشهٔ [`projects/nowruz/`](projects/nowruz/README.md) یک درس کامل از Prospect 3 (درس ۳) است:
-شش صحنه، ۲۶ نما، ۵۰۴ ثانیه، با چهار موتور روی هم:
+پوشهٔ [`projects/nowruz/`](projects/nowruz/README.md) یک درس کامل از **Prospect 3 (پایهٔ نهم)، درس سوم:
+«Festivals and Ceremonies»** است: شش صحنه، ۲۶ نما، ۵۰۴ ثانیه، با پنج موتور روی هم:
 
 | موتور | چه می‌کند | کد |
 |---|---|---|
 | Story | لوکیشن، شخصیت، حرکت، گفتار | `studio/lib/sets.mjs` + `studio/lib/rig.mjs` |
+| Performance | نوای حرکت هر بازیگر: راه‌رفتن با فاز مسافت، حرکت دست، نگاه، پلک، لب‌خوانی | `studio/lib/perform.mjs` |
 | Grammar | خطا در داستان ← اصلاح در همان حباب ← نام‌گذاری قانون ← کاربرد در صحنهٔ بعد | `studio/lib/teach.mjs` |
 | Visual Teaching | کارت قانون، هایلایت اندازه‌گیری‌شدهٔ واژه، فلش آهنگ صعودی، مکث خواندن | `studio/lib/teach.mjs` + `studio/lib/metrics.mjs` |
 | Quiz | پنج پرسش با مکث محاسبه‌شده و نمایش پاسخ | `studio/lib/teach.mjs` (`quizCard`, `quizBeat`) |
@@ -76,6 +77,10 @@ node studio/cli.mjs render projects/my-film/scenes/main.mjs --out renders/animat
 | کارت قانون در صحنه | آزمون با مکث و پاسخ |
 |---|---|
 | ![کارت گرامر](docs/media/nowruz-card.png) | ![آزمون](docs/media/nowruz-quiz.png) |
+
+| بازیگر در حال حرکت (نه عکس متحرک) | سفرهٔ هفت‌سین در حیاط |
+|---|---|
+| ![حرکت](docs/media/nowruz-kitchen.png) | ![حیاط](docs/media/nowruz-yard.png) |
 
 قاعدهٔ مرکزی: جملهٔ انگلیسی روی صفحه هرگز با تخمین چیده نمی‌شود.
 `metrics.mjs` عرض واقعی واژه را از جدول فونت می‌خواند، پس خط زیر `does` دقیقاً زیر `does` می‌نشیند.
@@ -90,6 +95,7 @@ studio/
   lib/time.mjs       ایزینگ‌ها، اسپرینگ، کی‌فریم، نویز قطعی (rng/noise1)
   lib/svg.mjs        سازندهٔ SVG، متن RTL فارسی، دوربین، گرادیان، ناحیهٔ امن
   lib/rig.mjs        بازیگر پارامتریک: پروپورسیون، ژست، ویزم، حالت چهره
+  lib/perform.mjs    لایهٔ بازیگری: track() = BASE (نفس/راه‌رفتن) + GESTURE + FACE (لب‌خوانی)
   lib/render.mjs     SVG → resvg → rawvideo → ffmpeg (بدون نوشتن PNG روی دیسک)
   lib/ffmpeg.mjs     پیدا کردن ffmpeg، probe بدون ffprobe، loudnorm دوپاس، داکینگ، verify
   lib/project.mjs    قرارداد project.json + shotlist.csv و اعتبارسنجی

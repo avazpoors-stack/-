@@ -61,13 +61,30 @@ existing shot inherits the change.
 
 ## Angles
 
-Degrees from **straight down**, positive clockwise on screen:
+`bone(x, y, deg, len)` returns `x + sin(deg)·len, y + cos(deg)·len`, so degrees are
+measured from **straight down** and positive values swing toward **+x on screen**:
 
-- `0` arm hanging, `90` arm forward (toward `facing`), `180` arm straight up.
-- `a2` is relative to the first segment: a positive `a2` bends the elbow forward.
+| `a1` | upper arm points |
+|---|---|
+| `0` | straight down |
+| `+90` | horizontal, to the right of screen |
+| `±180` | straight up |
+| `-90` | horizontal, to the left of screen |
 
-That convention means `poses.present` (`a1 ≈ 60, a2 ≈ 50`) reads as "hands at
-chest height, elbows soft" regardless of `facing`.
+`a2` is added to `a1` for the forearm, so the forearm's absolute angle is `a1 + a2`.
+
+Two consequences that cause most of the bugs in this rig:
+
+1. **A left arm is negative.** There is no mirroring: `a1 = +40` swings right for
+   *both* arms. `armL` needs `-40` to swing left. Positively-signed `armL` puts the
+   hand across the chest.
+2. **Elbows bend inward with the opposite sign to the upper arm.** Hands in front
+   of the waist are `armR { a1: +10, a2: -42 }` and `armL { a1: -10, a2: +42 }`.
+   A straight arm `{ a1: ±38, a2: ±4 }` reads as a splayed doll, not a gesture.
+
+Resting arms: `armR { a1: 8, a2: -16 }`, `armL { a1: -8, a2: 16 }`. Check any new
+pose in a rendered grid at full size before wiring it into a scene — a 14-pose
+contact sheet at 0.5 scale hides crossed arms and detached hands.
 
 ## Preparing a hair fix in one paragraph (a real lesson)
 
@@ -93,8 +110,11 @@ new hairstyle, keep the clip and change the fringe — never remove the clip.
 ## Poses and gestures
 
 `poses` ships with `idle`, `walk(phase)`, `wave(t)`, `present(t)`, `point(t)`,
-`jump(t)`. They are functions of time, so they are deterministic and can be
-blended:
+`jump(t)`. A larger, corrected library lives in `studio/lib/perform.mjs`
+(`GESTURES`: raise, lower, point, present, stir, reach, carry, shrug, think, nod,
+lean, pickup, clap) together with the `track()` that blends base, gesture and face
+layers. Prefer `track()` over hand-mixing poses: it owns the fades, the walk phase
+and the gaze. Poses are functions of time, so they are deterministic and blend:
 
 ```js
 const pose = { ...poses.walk(0.4), ...poses.wave(0.8) };  // walk + wave

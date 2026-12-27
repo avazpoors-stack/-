@@ -5,69 +5,140 @@
  * S02–S04 now shows up as ordinary talk around the table: the -s, the do/does
  * question, the possessives. This is the transfer beat — the moment the film
  * proves the lesson was useful rather than merely shown.
+ *
+ * Staging note: nobody was placed here — all three walk in from off-screen and
+ * arrive at the table at different moments, so even the quiet lines happen in a
+ * frame where the bodies are still settling.
  */
 
-import { g, rect, circle, ellipse, path } from '#studio/svg.mjs';
+import { g } from '#studio/svg.mjs';
 import { yard, nowruzCorner } from '#studio/sets.mjs';
-import { clamp, lerp, norm, ease, breathe } from '#studio/time.mjs';
-import { bubbleEn, faText } from '#studio/teach.mjs';
-import { cast, talking, line, grade } from './cast.mjs';
+import { clamp } from '#studio/time.mjs';
+import { bubbleEn } from '#studio/teach.mjs';
+import { performance, line, grade } from './cast.mjs';
 
 export const meta = { id: 'S05', title: 'سفرهٔ هفت‌سین', duration: 76 };
 
+const T = { alexQ: 14, saraA: 20, momQ: 30, poss: 40, toast: 58, out: 66 };
+
+const mother = performance({
+  style: 'mother',
+  x: 880,
+  y: 1005,
+  seed: 1.9,
+  walk: [{ at: 0.4, dur: 3.0, fromX: 2260, toX: 880 }],
+  lines: [
+    { at: 3.6, to: 8.4, text: 'سفره آماده است! همه دور آن جمع شوید.' },
+    { at: 8.8, to: 13.2, text: 'نوروز مبارک!' },
+    { at: 30.4, to: 36.6, text: 'Does Alex like sabzi polo?' },
+    { at: 50.4, to: 56.0, text: 'این سبزهٔ ماست؛ هر روز به آن آب می‌دهم.' },
+    { at: 60.0, to: 65.0, text: 'بنشینید؛ چای آماده است.' },
+  ],
+  gestures: [
+    { at: 4.0, dur: 4.4, type: 'present' },
+    { at: 9.0, dur: 2.4, type: 'clap' },
+    { at: 30.2, dur: 4.4, type: 'present' },
+    { at: 50.0, dur: 4.0, type: 'point' },
+    { at: 60.0, dur: 3.0, type: 'present' },
+  ],
+  looks: [
+    { at: 0.6, to: [-0.6, 0], hold: 22 },
+    { at: 30.0, to: [0.7, 0], hold: 8 },
+    { at: 50.0, to: [-0.3, 0.3], hold: 8 },
+    { at: 60.0, to: [0.4, 0], hold: 8 },
+  ],
+  moods: [
+    { at: 0, type: 'happy' },
+    { at: 9.0, type: 'happy' },
+    { at: 30.0, type: 'neutral' },
+    { at: 58.0, type: 'happy' },
+  ],
+});
+
+const sara = performance({
+  style: 'sara',
+  x: 520,
+  y: 1015,
+  seed: 0.4,
+  walk: [{ at: 0.8, dur: 2.6, fromX: -320, toX: 520 }],
+  lines: [
+    { at: 20.4, to: 28.6, text: 'Yes, I do! مادرم بهترین سبزی‌پلو را می‌پزد.' },
+    { at: 50.6, to: 56.0, text: 'و این آینهٔ من است، مال مادربزرگ است.' },
+    { at: 62.0, to: 67.0, text: 'پس همه‌چیز آماده است!' },
+  ],
+  gestures: [
+    { at: 20.2, dur: 4.6, type: 'present' },
+    { at: 50.2, dur: 3.4, type: 'point' },
+    { at: 62.0, dur: 2.6, type: 'clap' },
+  ],
+  looks: [
+    { at: 1.0, to: [0.6, 0], hold: 14 },
+    { at: 20.0, to: [0.7, 0], hold: 10 },
+    { at: 50.0, to: [0.8, 0.2], hold: 8 },
+    { at: 62.0, to: [-0.5, 0], hold: 6 },
+  ],
+  moods: [
+    { at: 0, type: 'happy' },
+    { at: 20.0, type: 'happy' },
+    { at: 62.0, type: 'happy' },
+  ],
+});
+
+const alex = performance({
+  style: 'alex',
+  x: 1400,
+  y: 1040,
+  seed: 2.6,
+  walk: [{ at: 1.6, dur: 3.4, fromX: 2520, toX: 1400 }],
+  lines: [
+    { at: 14.0, to: 19.4, text: 'Do you like Nowruz?' },
+    { at: 37.0, to: 43.0, text: 'Yes, he does. خیلی هم!' },
+    { at: 44.4, to: 49.4, text: 'And this is my haft-sin plate.' },
+  ],
+  gestures: [
+    { at: 13.6, dur: 3.6, type: 'raise' },
+    { at: 19.4, dur: 2.6, type: 'lower' },
+    { at: 37.0, dur: 2.4, type: 'nod' },
+    { at: 44.2, dur: 3.6, type: 'present' },
+  ],
+  looks: [
+    { at: 1.8, to: [-0.9, 0], hold: 16 },
+    { at: 14.0, to: [-0.8, 0], hold: 8 },
+    { at: 44.0, to: [-0.4, 0.2], hold: 8 },
+  ],
+  moods: [
+    { at: 0, type: 'happy' },
+    { at: 13.6, type: 'neutral' },
+    { at: 37.0, type: 'happy' },
+  ],
+});
+
 export default function s05(t, offset = 0) {
   const lt = t;
-  const T = { gather: 0, alexQ: 14, saraA: 20, momQ: 30, poss: 40, toast: 58, out: 68 };
 
-  const actors = g(
-    {},
-    cast('sara', { x: 520, y: 1015, pose: left(lt), expression: 'happy', t: lt, look: [0.5, 0] }),
-    cast('mother', { x: 860, y: 1005, pose: talking(lt, 1.4), expression: 'happy', t: lt + 1.6, look: [-0.3, 0] }),
-    cast('alex', { x: 1180, y: 1010, pose: lt > T.alexQ ? { armL: { a1: -12, a2: -6 }, armR: { a1: 16, a2: 10 }, headTilt: 4 } : talking(lt, 0.5), expression: lt > T.alexQ ? 'surprised' : 'happy', t: lt + 0.8, look: [-0.5, 0] }),
-  );
+  const actors = g({}, mother.draw(lt), sara.draw(lt), alex.draw(lt));
 
-  const overlay = [
-    // Alex asks the question he just learned — and gets a short answer
+  const overlays = [
     lt > T.alexQ - 0.3 && lt < T.saraA + 2
-      ? bubbleEn({ x: 980, y: 250, w: 660, text: 'Do you like Nowruz?', hl: ['Do'], state: 'plain', t: clamp((lt - T.alexQ + 0.3) / 0.5), tail: 'right', sub: 'نوروز را دوست داری؟' })
+      ? bubbleEn({ x: 1150, y: 230, w: 660, text: 'Do you like Nowruz?', hl: ['Do'], state: 'plain', t: clamp((lt - T.alexQ + 0.3) / 0.5), tail: 'right', sub: 'نوروز را دوست داری؟' })
       : null,
     lt >= T.saraA && lt < T.momQ + 1
-      ? bubbleEn({ x: 300, y: 260, w: 560, text: 'Yes, I do. And my mother cooks the best sabzi polo!', hl: ['do', 'my'], state: 'plain', t: clamp((lt - T.saraA) / 0.5), tail: 'left', size: 32 })
+      ? bubbleEn({ x: 250, y: 250, w: 620, text: 'Yes, I do. And my mother cooks the best sabzi polo!', hl: ['do', 'my'], state: 'plain', t: clamp((lt - T.saraA) / 0.5), tail: 'left', size: 30 })
       : null,
     lt >= T.momQ && lt < T.poss + 2
-      ? bubbleEn({ x: 700, y: 240, w: 700, text: 'Does Alex like sabzi polo?', hl: ['Does'], state: 'plain', t: clamp((lt - T.momQ) / 0.5), tail: 'left', size: 32 })
+      ? bubbleEn({ x: 640, y: 230, w: 700, text: 'Does Alex like sabzi polo?', hl: ['Does'], state: 'plain', t: clamp((lt - T.momQ) / 0.5), tail: 'left', size: 32 })
       : null,
-    // possessive round: each character names one thing on the table
-    lt >= T.poss && lt < T.poss + 3.2 ? faText({ x: 1180, y: 830, children: 'این سبزهٔ من است.', size: 36, weight: 700, fill: '#FFFFFF' }) : null,
-    lt >= T.poss + 3.4 && lt < T.poss + 6.6 ? faText({ x: 900, y: 820, children: 'و این آینهٔ او است.', size: 36, weight: 700, fill: '#FFFFFF' }) : null,
-    lt >= T.poss + 6.8 && lt < T.poss + 10 ? faText({ x: 620, y: 810, children: 'سفرهٔ ما کنار پنجره است.', size: 36, weight: 700, fill: '#FFFFFF' }) : null,
-
-    line(lt, { text: 'سفره آماده است! همه دور آن جمع شوید.', name: 'مادر', from: 1.2, to: 8.4, y: 900, w: 1180 }),
+    line(lt, { text: 'سفره آماده است! همه دور آن جمع شوید.', name: 'مادر', from: 3.6, to: 8.4, y: 900, w: 1180 }),
     line(lt, { text: 'نوروز مبارک!', name: 'همه', from: 8.8, to: 13.2, y: 900, w: 1180 }),
-    line(lt, { text: 'Do you like Nowruz?', name: 'الکس', from: T.alexQ, to: T.alexQ + 5.4, y: 900, w: 1180 }),
+    line(lt, { text: 'Do you like Nowruz?', name: 'الکس', from: T.alexQ + 0.4, to: T.alexQ + 5.4, y: 900, w: 1180 }),
     line(lt, { text: 'Yes, I do! مادرم بهترین سبزی‌پلو را می‌پزد.', name: 'سارا', from: T.saraA + 0.4, to: T.saraA + 8.6, y: 900, w: 1180 }),
     line(lt, { text: 'Does Alex like sabzi polo?', name: 'مادر', from: T.momQ + 0.4, to: T.momQ + 6.2, y: 900, w: 1180 }),
-    line(lt, { text: 'Yes, he does. خیلی هم!', name: 'الکس', from: T.momQ + 6.6, to: T.momQ + 11.0, y: 900, w: 1180 }),
-    line(lt, { text: 'پس همه‌چیز را با هم داریم: سبزه، آینه، و یک جملهٔ خوب.', name: 'سارا', from: T.poss + 10.4, to: T.poss + 16 }),
-    lt > T.toast
-      ? g({ opacity: clamp(norm(lt, T.toast, T.toast + 0.8)) },
-          faText({ x: 960, y: 620, children: 'نوروز مبارک!', size: 92, weight: 700, fill: '#FFF6DF' }))
-      : null,
-    grade({ warm: 0.16, vig: 0.3 }),
+    line(lt, { text: 'Yes, he does. خیلی هم!', name: 'الکس', from: 37.0, to: 43.0, y: 900, w: 1180 }),
+    line(lt, { text: 'And this is my haft-sin plate. این بشقاب من است.', name: 'الکس', from: 44.4, to: 49.4, y: 900, w: 1180 }),
+    line(lt, { text: 'این سبزهٔ ماست؛ هر روز به آن آب می‌دهم.', name: 'مادر', from: 50.4, to: 56.0, y: 900, w: 1180 }),
+    line(lt, { text: 'پس همه‌چیز آماده است!', name: 'سارا', from: 62.0, to: 67.0, y: 900, w: 1180 }),
+    grade({ warm: 0.2, vig: 0.24 }),
   ];
 
-  return g(
-    {},
-    yard({ t: lt, depth: 700, actors: g({}, actors, nowruzCorner({ x: 1580, y: 1020, s: 1.28, t: lt })) }),
-    overlay,
-  );
-}
-
-/** Sara leans toward the table; used so her pose is not a bare idle. */
-function left(t) {
-  return {
-    armL: { a1: -10 + Math.sin(t * 1.5) * 3, a2: -6 + Math.sin(t * 1.2) * 3 },
-    armR: { a1: 8, a2: 4 },
-    headTilt: 3,
-  };
+  return g({}, yard({ t: lt, actors, depth: 700 }), nowruzCorner({ x: 1010, y: 1032, s: 1.5, t: lt }), overlays);
 }

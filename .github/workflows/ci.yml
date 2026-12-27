@@ -36,11 +36,11 @@ jobs:
         run: SCALE=0.5 bash tools/build-demo.sh
 
       # A full render of the lesson film is ~33 min at master, so CI proves the
-      # teaching scenes *draw* at three of the hardest moments instead: a card
-      # over a scene, the board, and an answered quiz question.
-      - name: Lesson stills (story, teaching layer, quiz)
+      # teaching scenes *draw* at four of the hardest moments instead: a hand-held
+      # prop mid-performance, a card over a scene, the board, and a quiz reveal.
+      - name: Lesson stills (performance, teaching layer, quiz)
         run: |
-          for t in 100 270 480; do
+          for t in 37 108 300 470; do
             node studio/cli.mjs still projects/nowruz/scenes/film.mjs --time $t --out renders/nowruz-$t.png
           done
 

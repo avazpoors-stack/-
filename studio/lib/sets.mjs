@@ -225,7 +225,7 @@ export function windowFrame({ x, y, w, h, t = 0, skyA = '#9BD6F2', skyB = '#DFF1
 /* ------------------------------------------------------------------ sets ----- */
 
 /** S01 — Sara's room, morning. */
-export function room({ t = 0, width = 1920, depth = 780, actors = '' } = {}) {
+export function room({ t = 0, width = 1920, depth = 780, actors = '', shelfHyacinth = true } = {}) {
   return g(
     {},
     el('defs', {},
@@ -253,7 +253,7 @@ export function room({ t = 0, width = 1920, depth = 780, actors = '' } = {}) {
         rect({ x: 168 + i * 34, y: 330 - hh, width: 28, height: hh, rx: 3, fill: c }),
       ),
     ),
-    hyacinth({ x: 430, y: 330, s: 1.05, t }),
+    shelfHyacinth ? hyacinth({ x: 430, y: 330, s: 1.05, t }) : null,
     // small desk
     g({},
       rect({ x: 240, y: 640, width: 320, height: 18, rx: 6, fill: '#8A5B33' }),
@@ -268,7 +268,7 @@ export function room({ t = 0, width = 1920, depth = 780, actors = '' } = {}) {
 }
 
 /** S02 — the kitchen, where the mother is cooking sabzi polo. */
-export function kitchen({ t = 0, width = 1920, depth = 760, actors = '' } = {}) {
+export function kitchen({ t = 0, width = 1920, depth = 760, actors = '', front = '' } = {}) {
   return g(
     {},
     el('defs', {},
@@ -313,6 +313,9 @@ export function kitchen({ t = 0, width = 1920, depth = 760, actors = '' } = {}) 
       ellipse({ cx: 822, cy: 552, rx: 52, ry: 13, fill: '#78A93C' }),
       [0, 1, 2, 3].map((i) => path(`M ${790 + i * 20} 552 Q ${800 + i * 20} 528 ${812 + i * 20} 540`, { fill: 'none', stroke: '#4F7F2A', strokeWidth: 4, strokeLinecap: 'round' })),
     ),
+    // anyone standing in FRONT of the counter is drawn after the floor and props,
+    // otherwise the floor plane paints over their legs
+    front,
   );
 }
 

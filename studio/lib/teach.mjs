@@ -436,7 +436,10 @@ export function chapterPlate({ x, y, w, kicker, title, t = 1, accent = BRAND.gol
   const s = ease.outCubic(p);
   return g(
     { opacity: s },
-    rect({ x, y: y - 18, width: w * s, height: 4, rx: 2, fill: accent, opacity: 0.9 }),
+    // the plate carries its own weighted panel: white type over a pale wall is not
+    // readable, and the film opens on a cream room on purpose
+    rect({ x: x - 34, y: y - 46, width: w * s + 68, height: 150, rx: 18, fill: 'rgba(10,14,20,0.52)' }),
+    rect({ x: x, y: y - 18, width: w * s, height: 4, rx: 2, fill: accent, opacity: 0.95 }),
     faText({ x: x + w, y, children: kicker, size: 26, weight: 700, fill: accent, opacity: 0.95 }),
     faText({ x: x + w, y: y + 62, children: title, size: 58, weight: 700, fill: '#F7F4EC' }),
   );

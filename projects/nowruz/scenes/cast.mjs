@@ -10,6 +10,7 @@
 import { g, rect, ellipse, path, xform, linearGradient, el, vignetteDef } from '#studio/svg.mjs';
 import { contactShadow } from '#studio/sets.mjs';
 import { actor, poses, blinkAt } from '#studio/rig.mjs';
+import { track } from '#studio/perform.mjs';
 import { clamp, lerp, norm, tween, ease, breathe } from '#studio/time.mjs';
 import { caption, BRAND } from '#studio/teach.mjs';
 
@@ -53,16 +54,32 @@ export const CHAR = {
  * Draw a member of the cast.
  * @param {'sara'|'mother'|'alex'|'teacher'} who
  */
-export function cast(who, { x, y, pose, expression = 'neutral', t = 0, scale = 1, mouth = 'rest', look = [0, 0], facing = 1, shadow = true } = {}) {
+export function cast(who, {
+  x,
+  y,
+  pose,
+  expression = 'neutral',
+  t = 0,
+  scale = 1,
+  mouth = 'rest',
+  viseme,
+  mouthOpen,
+  blink,
+  height,
+  look = [0, 0],
+  facing = 1,
+  shadow = true,
+} = {}) {
   const c = CHAR[who];
-  const blink = blinkAt(t + (who === 'alex' ? 0.7 : who === 'mother' ? 1.9 : 0));
+  const h = (height ?? c.height) * scale;
+  const blinkV = blink ?? blinkAt(t + (who === 'alex' ? 0.7 : who === 'mother' ? 1.9 : 0));
   return g(
     {},
-    shadow ? contactShadow(x, y, c.height * scale * 0.36, 0.2) : null,
+    shadow ? contactShadow(x, y, h * 0.36, 0.2) : null,
     actor({
     x,
     y,
-    height: c.height * scale,
+    height: h,
     hijab: c.hijab,
     hem: c.hem,
     sleeves: c.sleeves,
@@ -70,8 +87,9 @@ export function cast(who, { x, y, pose, expression = 'neutral', t = 0, scale = 1
     face: c.face,
     pose: pose || poses.idle(t),
     expression,
-    blink,
-    viseme: mouth,
+    blink: blinkV,
+    viseme: viseme ?? mouth,
+    mouthOpen: mouthOpen ?? 1,
     look,
     facing,
     }),
@@ -111,6 +129,19 @@ export function line(t, { text, name, from = 0, to = 4, x = 190, y = 900, w = 11
   const a = clamp(norm(t, from, from + 0.35)) * (1 - clamp(norm(t, to - 0.3, to)));
   if (a <= 0.001) return '';
   return caption({ x, y, w, children: text, name, size, opacity: a });
+}
+
+/**
+ * A performance-bound character: `performance()` wraps `track()` so a scene only
+ * has to say `SARA.draw(lt)` and gets walking, gesturing, lip-synced acting.
+ */
+export function performance(cfg) {
+  const tr = track(cfg);
+  return {
+    track: tr,
+    draw: (t, extra) => tr.render(t, cast, extra),
+    at: tr.at,
+  };
 }
 
 /** Fade + rise, the house move for any overlay. */

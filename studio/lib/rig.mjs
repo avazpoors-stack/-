@@ -404,8 +404,8 @@ export function actor({
 
 export const poses = {
   idle: (t = 0) => ({
-    armL: { a1: 16 + Math.sin(t * 1.4) * 2, a2: 10 },
-    armR: { a1: -14 + Math.sin(t * 1.1 + 1) * 2, a2: -12 },
+    armL: { a1: -8 + Math.sin(t * 1.4) * 2, a2: 16 },
+    armR: { a1: 8 + Math.sin(t * 1.1 + 1) * 2, a2: -16 },
     legL: { a1: -3, a2: 0 },
     legR: { a1: 3, a2: 0 },
     bob: Math.sin(t * 1.6) * 4,

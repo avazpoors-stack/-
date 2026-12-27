@@ -149,6 +149,55 @@ node studio/cli.mjs sheet  …                        # silhouette check
 Approve poses on stills, motion on playback, and pacing on the animatic. Mixing
 those three reviews is how notes contradict each other.
 
+## Acting: a track, not a pose list
+
+A character that is placed at a position and posed once is a cut-out that slides.
+Give every actor a **track** — one declarative object sampled at `t` — and blend
+three layers instead of assigning one pose:
+
+```
+BASE     idle breathing (standing) or the walk cycle (phase = distance ÷ stride)
+GESTURE  weighted targets from a small library, each with a 0.28 s fade envelope
+FACE     expression, gaze, blink, and lip-sync visemes from the spoken line
+```
+
+```js
+const sara = performance({
+  style: 'sara', x: 860, y: 1010, seed: 0.6,
+  walk: [{ at: 0.4, dur: 2.8, fromX: 2080, toX: 860 }],
+  lines: [{ at: 3.2, to: 10.6, text: 'مامان، امروز در کلاس …' }],
+  gestures: [{ at: 4.0, dur: 2.6, type: 'present' }],
+  looks: [{ at: 2.0, to: [-0.9, 0], hold: 18 }],
+  moods: [{ at: 0, type: 'happy' }],
+});
+sara.draw(t);   // fully performed
+```
+
+Rules that keep it honest:
+
+1. **Enter by walking.** No character appears in frame without crossing the edge;
+   distance, not time, drives the foot phase, so feet never skate.
+2. **Speak with a mouth.** A line without a lip-sync window is a subtitle, not acting.
+3. **Elbows bend inward, not outward.** In this rig `a1` is measured from straight
+   down and `a2` adds to it; a hand in front of the waist is `a1 ±8, a2 ∓40`. Splayed
+   straight arms (`a1 ±38, a2 ±4`) read as a T-pose and kill the acting.
+4. **Left is negative.** `a1 > 0` swings toward +x for *both* arms — mirroring the
+   number is always a bug.
+5. **Never stop moving.** Between gestures the base layer keeps breathing; a frozen
+   actor is the tell that separates a film from a slideshow.
+
+## Camera without a camera operator
+
+One slow move per scene is enough to keep the frame alive: a 2–4 % push, a pan
+under 40 px, both linear in local time. Write it as a transform on the whole scene
+so it never fights the staging:
+
+```js
+const p = local / duration;
+const s = 1 + 0.03 * p;
+`translate(960 540) scale(${s}) translate(${-960 - 20 * (p - 0.5)} -540)`
+```
+
 ## Failure modes
 
 | Symptom | Cause | Fix |
@@ -159,6 +208,8 @@ those three reviews is how notes contradict each other.
 | Determinism broken (frame 100 ≠ frame 100) | `Math.random()` or `Date.now()` | `rng(seed)` / derive from `t` |
 | Render explodes at one frame | NaN from a divide by zero (`/ (to - from)`) | Guard with `Math.max(1e-6, …)` |
 | Shot feels like a slide transition | Everything enters with the same curve and duration | Vary duration per element, stagger 2–4 frames |
+| Character reads as a moving cut-out | Static pose + translate | Give them a track: walk cycle, gestures, gaze, blink, lip-sync |
+| Arms splay like a doll | Elbows posed outward (`a1 ±38, a2 ±4`) | Bend inward: `a1 ±8, a2 ∓40`; check the gesture grid at full size |
 
 ## Output contract
 
