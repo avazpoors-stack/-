@@ -273,7 +273,7 @@ const BASE_ARMS = { armL: { a1: -9, a2: -5 }, armR: { a1: 9, a2: 5 } };
  * @param {number} o.y            floor line for the feet
  * @param {number} [o.x]          starting screen x
  * @param {Array}  [o.walk]       {at, dur, fromX, toX, fromY?, toY?, ease?}
- * @param {Array}  [o.lines]      {at, to, text, land?, visemes?}
+ * @param {Array}  [o.lines]      {at, to, text, land?, visemes?, speak?}
  * @param {Array}  [o.gestures]   {at, dur, type, amount?, fade?}
  * @param {Array}  [o.looks]      {at, to: [x, y], hold?}
  * @param {Array}  [o.moods]      {at, type, hold?}
@@ -304,11 +304,12 @@ export function track(o = {}) {
 
   // pre-compute lip-sync once — it is deterministic, and doing it per frame would
   // rebuild the same table 24 times a second for every character.
-  const mouths = lines.map((ln) => ({
-    at: ln.at,
-    to: ln.to,
-    track: lipSync(ln.text, { at: ln.at, to: ln.to, land: ln.land || land, fps: 24 }),
-  }));
+  // `speak` (seconds the recorded line actually lasts) wins when present: the
+  // caption may stay up for the reader, the mouth must stop with the sound.
+  const mouths = lines.map((ln) => {
+    const to = ln.speak ? ln.at + ln.speak : ln.to;
+    return { at: ln.at, to, track: lipSync(ln.text, { at: ln.at, to, land: ln.land || land, fps: 24 }) };
+  });
 
   function position(t) {
     let px = startX;

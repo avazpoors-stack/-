@@ -60,7 +60,9 @@ ordered.forEach((line, i) => {
   const next = ordered[i + 1];
   const room = Math.min(9, Math.max(win, (next ? next.at : totalDur) - line.at - 0.12));
   const target = Math.min(room, Math.max(win, spoke / 1.45));
-  const tempo = Math.min(1.45, Math.max(1, spoke / target));
+  // A clip that is much shorter than its window is nudged slower (never more
+  // than 6 %) so the character is not silently mouthing the last third of it.
+  const tempo = Math.min(1.45, Math.max(0.94, spoke / target));
   const placed = Math.min(spoke / tempo, target);
 
   const seg = path.join(segDir, `${String(i).padStart(3, '0')}-${line.scene}.wav`);
@@ -99,4 +101,19 @@ fs.writeFileSync(
   path.join(voDir, 'timing.json'),
   JSON.stringify(pieces.map((p) => ({ scene: p.line.scene, speaker: p.line.speaker, at: p.line.at, win: +p.win.toFixed(2), spoke: +p.spoke.toFixed(2), tempo: +p.tempo.toFixed(2), text: p.line.text })), null, 2),
 );
+// The picture needs to know how long each line *sounds*, so the mouth stops with
+// the recording instead of running to the end of the caption. Keyed by text, so
+// the scenes carry nothing about the audio.
+fs.writeFileSync(
+  path.join(projectDir, 'vo-timing.json'),
+  JSON.stringify(
+    {
+      _note: 'Written by tools/vo-assemble.mjs — spoken length of each recorded line, keyed by text. Read by projects/nowruz/timing.mjs for lip-sync.',
+      lines: pieces.map((p) => ({ scene: p.line.scene, speaker: p.line.speaker, at: p.line.at, speak: +p.placed.toFixed(3), text: p.line.text })),
+    },
+    null,
+    1,
+  ),
+);
 console.log(`✓ ${path.relative(REPO_ROOT, outFile)} — ${pieces.length}/${ordered.length} lines placed`);
+console.log(`✓ ${path.relative(REPO_ROOT, path.join(projectDir, 'vo-timing.json'))}`);

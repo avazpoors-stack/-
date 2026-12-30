@@ -70,6 +70,8 @@ node studio/cli.mjs render projects/nowruz/scenes/film.mjs \
 
 ```
 vo.json             ۵۰ خط گفتار: گوینده، متن، و پنجرهٔ زمانی‌ای که تصویر برایش انیمیت شد
+ vo-timing.json      طول واقعیِ *شنیده‌شدن* هر خط (خروجی tools/vo-assemble.mjs)
+ timing.mjs          همین جدول را به cast.mjs می‌دهد تا لب‌ها با صدا بخوابند، نه با کپشن
 renders/vo/lines/   یک فایل برای هر خط (s01-01.mp3 …)، به ترتیب فیلم
 tools/vo-assemble.mjs   هر کلیپ را در پنجرهٔ خودش می‌نشاند، با atempo تا ۱٫۴۵×
 renders/bed.wav     موسیقی بی‌کلام (cli temp-bed) — ۲۴- LUFS، داکینگ ۱۲ دسی‌بل
@@ -84,6 +86,12 @@ node studio/cli.mjs mux --video renders/nowruz-master.mp4 \
   --audio renders/mix-norm.wav --out renders/nowruz-final.mp4 --target -14
 node studio/cli.mjs verify renders/nowruz-final.mp4 --profile youtube
 ```
+
+کپشن و صدا دو طول مختلف دارند: کپشن تا ضرب بعدی می‌ماند تا خوانده شود، صدای
+ضبط‌شده هرقدر که لازم است طول می‌کشد. لب‌ها با صدای ضبط‌شده حرکت می‌کنند
+(`vo-timing.json` → `timing.mjs` → `cast.mjs` → `perform.mjs`)، وگرنه دهان بعد از
+تمام‌شدن صدا هم کار می‌کند. اگر آن فایل نباشد، همه‌چیز به پنجرهٔ کپشن برمی‌گردد و
+ریپو بدون هیچ صدایی هم رندر می‌شود.
 
 قاعده: هر خط یک فایل. یک «تیک» چندخطی را نمی‌شود با اطمینان برید — گفتار در
 داخل جمله هم نفس می‌گیرد، و خطی که اشتباه بریده شود بدتر از خط بی‌صداست.

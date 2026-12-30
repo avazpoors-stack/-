@@ -13,6 +13,7 @@ import { actor, poses, blinkAt } from '#studio/rig.mjs';
 import { track } from '#studio/perform.mjs';
 import { clamp, lerp, norm, tween, ease, breathe } from '#studio/time.mjs';
 import { caption, BRAND } from '#studio/teach.mjs';
+import { speakFor } from '../timing.mjs';
 
 /** Colour identity — never change these per scene. */
 export const CHAR = {
@@ -136,7 +137,12 @@ export function line(t, { text, name, from = 0, to = 4, x = 190, y = 900, w = 11
  * has to say `SARA.draw(lt)` and gets walking, gesturing, lip-synced acting.
  */
 export function performance(cfg) {
-  const tr = track(cfg);
+  // Lip-sync to the recording, not to the caption window (see timing.mjs).
+  const lines = cfg.lines?.map((ln) => {
+    const speak = speakFor(ln.text);
+    return speak ? { ...ln, speak } : ln;
+  });
+  const tr = track({ ...cfg, lines: lines ?? cfg.lines });
   return {
     track: tr,
     draw: (t, extra) => tr.render(t, cast, extra),
