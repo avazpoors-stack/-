@@ -63,13 +63,13 @@ const sara = performance({
   walk: [{ at: 0.8, dur: 2.6, fromX: -320, toX: 520 }],
   lines: [
     { at: 20.4, to: 28.6, text: 'Yes, I do! مادرم بهترین سبزی‌پلو را می‌پزد.' },
-    { at: 50.6, to: 56.0, text: 'و این آینهٔ من است، مال مادربزرگ است.' },
-    { at: 62.0, to: 67.0, text: 'پس همه‌چیز آماده است!' },
+    { at: 55.2, to: 59.0, text: 'و این آینهٔ من است، مال مادربزرگ است.' },
+    { at: 65.4, to: 68.6, text: 'پس همه‌چیز آماده است!' },
   ],
   gestures: [
     { at: 20.2, dur: 4.6, type: 'present' },
-    { at: 50.2, dur: 3.4, type: 'point' },
-    { at: 62.0, dur: 2.6, type: 'clap' },
+    { at: 55.0, dur: 3.4, type: 'point' },
+    { at: 65.4, dur: 2.6, type: 'clap' },
   ],
   looks: [
     { at: 1.0, to: [0.6, 0], hold: 14 },
@@ -135,8 +135,9 @@ export default function s05(t, offset = 0) {
     line(lt, { text: 'Does Alex like sabzi polo?', name: 'مادر', from: T.momQ + 0.4, to: T.momQ + 6.2, y: 900, w: 1180 }),
     line(lt, { text: 'Yes, he does. خیلی هم!', name: 'الکس', from: 37.0, to: 43.0, y: 900, w: 1180 }),
     line(lt, { text: 'And this is my haft-sin plate. این بشقاب من است.', name: 'الکس', from: 44.4, to: 49.4, y: 900, w: 1180 }),
-    line(lt, { text: 'این سبزهٔ ماست؛ هر روز به آن آب می‌دهم.', name: 'مادر', from: 50.4, to: 56.0, y: 900, w: 1180 }),
-    line(lt, { text: 'پس همه‌چیز آماده است!', name: 'سارا', from: 62.0, to: 67.0, y: 900, w: 1180 }),
+    line(lt, { text: 'و این آینهٔ من است، مال مادربزرگ است.', name: 'سارا', from: 55.2, to: 59.0, y: 900, w: 1180 }),
+    line(lt, { text: 'این سبزهٔ ماست؛ هر روز به آن آب می‌دهم.', name: 'مادر', from: 50.4, to: 55.0, y: 900, w: 1180 }),
+    line(lt, { text: 'پس همه‌چیز آماده است!', name: 'سارا', from: 65.4, to: 68.6, y: 900, w: 1180 }),
     grade({ warm: 0.2, vig: 0.24 }),
   ];
 

@@ -1,0 +1,416 @@
+{
+  "_note": "Every spoken line in the film, in film-time order, with the window the picture was animated to, and the file that holds its recording (renders/vo/lines/<file>). tools/vo-assemble.mjs tempo-fits each clip into its window.",
+  "voices": {
+    "sara": "voice-00",
+    "mother": "voice-01",
+    "teacher": "voice-02",
+    "alex": "voice-03"
+  },
+  "takes": [
+    {
+      "_note": "One clip per line: renders/vo/lines/<file>. Recording is done in film order."
+    }
+  ],
+  "lines": [
+    {
+      "speaker": "sara",
+      "scene": "S01",
+      "at": 6.4,
+      "to": 12.2,
+      "text": "خانه‌ی ما تمیز و بوی سنبل دارد. من این هفته را دوست دارم.",
+      "file": "s01-01.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S01",
+      "at": 12.8,
+      "to": 19.8,
+      "text": "مادرم سبزی‌پلو می‌پزد، من هم کمک می‌کنم.",
+      "file": "s01-02.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S01",
+      "at": 20.4,
+      "to": 26.6,
+      "text": "هر سال همه‌ی فامیل به خانه‌ی ما می‌آیند.",
+      "file": "s01-03.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S01",
+      "at": 31.6,
+      "to": 38.4,
+      "text": "این سنبلِ من است. عطرش همه‌ی خانه را پر کرده.",
+      "file": "s01-04.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S01",
+      "at": 44.4,
+      "to": 47.2,
+      "text": "می‌آیم مامان!",
+      "file": "s01-05.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S02",
+      "at": 61.2,
+      "to": 68.6,
+      "text": "مامان، امروز در کلاس باید درباره‌ی نوروز انگلیسی حرف بزنیم.",
+      "file": "s02-06.mp3"
+    },
+    {
+      "speaker": "mother",
+      "scene": "S02",
+      "at": 68.8,
+      "to": 71.4,
+      "text": "خوب است! یک جمله بگو.",
+      "file": "s02-07.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S02",
+      "at": 71.6,
+      "to": 74.8,
+      "text": "My mother cook sabzi polo.",
+      "file": "s02-08.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S02",
+      "at": 79.6,
+      "to": 82.4,
+      "text": "درست بود؟",
+      "file": "s02-09.mp3"
+    },
+    {
+      "speaker": "mother",
+      "scene": "S02",
+      "at": 82.8,
+      "to": 88.6,
+      "text": "تقریباً! cook برای من است، برای مادرت cooks است.",
+      "file": "s02-10.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S02",
+      "at": 114.4,
+      "to": 122.0,
+      "text": "My mother cooks sabzi polo every Nowruz.",
+      "file": "s02-11.mp3"
+    },
+    {
+      "speaker": "mother",
+      "scene": "S02",
+      "at": 146.2,
+      "to": 150.4,
+      "text": "حالا برو، دیرت نشود!",
+      "file": "s02-12.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S02",
+      "at": 150.6,
+      "to": 153.4,
+      "text": "دارم می‌روم! امروز روز خوبی است.",
+      "file": "s02-13.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S03",
+      "at": 157.2,
+      "to": 161.8,
+      "text": "امروز دربارهٔ نوروز انگلیسی حرف می‌زنیم.",
+      "file": "s03-14.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S03",
+      "at": 162.0,
+      "to": 167.6,
+      "text": "Do you like haft-sin, Sara?",
+      "file": "s03-15.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S03",
+      "at": 168.2,
+      "to": 172.0,
+      "text": "بله، خیلی!",
+      "file": "s03-16.mp3"
+    },
+    {
+      "speaker": "alex",
+      "scene": "S03",
+      "at": 172.8,
+      "to": 176.6,
+      "text": "خانم، من می‌توانم بپرسم؟",
+      "file": "s03-17.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S03",
+      "at": 176.8,
+      "to": 179.4,
+      "text": "البته، بپرس.",
+      "file": "s03-18.mp3"
+    },
+    {
+      "speaker": "alex",
+      "scene": "S03",
+      "at": 180.2,
+      "to": 183.8,
+      "text": "Does you like haft-sin?",
+      "file": "s03-19.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S03",
+      "at": 185.4,
+      "to": 192.4,
+      "text": "دقت کنید؛ you با do می‌آید، نه با does.",
+      "file": "s03-20.mp3"
+    },
+    {
+      "speaker": "alex",
+      "scene": "S03",
+      "at": 200.6,
+      "to": 204.6,
+      "text": "Do you like haft-sin?",
+      "file": "s03-21.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S03",
+      "at": 212.4,
+      "to": 220.0,
+      "text": "و دربارهٔ سارا؟ Does she like it؟ بله، she does.",
+      "file": "s03-22.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S03",
+      "at": 220.4,
+      "to": 223.4,
+      "text": "بله، خیلی دوست دارم.",
+      "file": "s03-23.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S03",
+      "at": 224.5,
+      "to": 228.5,
+      "text": "Do you like Nowruz?",
+      "file": "s03-24.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S03",
+      "at": 229.5,
+      "to": 233.5,
+      "text": "Does Sara like fish?",
+      "file": "s03-25.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S03",
+      "at": 234.5,
+      "to": 238.5,
+      "text": "Do they help their mother?",
+      "file": "s03-26.mp3"
+    },
+    {
+      "speaker": "alex",
+      "scene": "S03",
+      "at": 238.8,
+      "to": 241.4,
+      "text": "Yes, they do.",
+      "file": "s03-27.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S03",
+      "at": 242.0,
+      "to": 249.0,
+      "text": "در پرسش بله/خیر، صدا در پایان بالا می‌رود.",
+      "file": "s03-28.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S04",
+      "at": 258.6,
+      "to": 266.4,
+      "text": "سه چیز را با هم ببینیم؛ هر سه از همین داستان آمده‌اند.",
+      "file": "s04-29.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S04",
+      "at": 267.0,
+      "to": 276.0,
+      "text": "حال ساده برای کاری است که هر روز یا هر سال تکرار می‌شود.",
+      "file": "s04-30.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S04",
+      "at": 282.0,
+      "to": 291.0,
+      "text": "برای نه گفتن، don’t یا doesn’t پیش از فعل می‌آید.",
+      "file": "s04-31.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S04",
+      "at": 291.4,
+      "to": 301.4,
+      "text": "doesn’t برای he و she و it است؛ s از فعل به does می‌رود.",
+      "file": "s04-32.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S04",
+      "at": 304.0,
+      "to": 313.4,
+      "text": "صفت ملکی می‌گوید چیز مالِ کیست: my، your، her، our.",
+      "file": "s04-33.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S04",
+      "at": 321.0,
+      "to": 327.0,
+      "text": "حالا یک نفس بکشید و همان جمله‌ها را یک بار بخوانید.",
+      "file": "s04-34.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S04",
+      "at": 327.6,
+      "to": 333.0,
+      "text": "و در پرسش بله/خیر، صدا بالا می‌رود.",
+      "file": "s04-35.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S04",
+      "at": 334.0,
+      "to": 340.6,
+      "text": "حالا برویم سر سفره؛ زنگ خورد.",
+      "file": "s04-36.mp3"
+    },
+    {
+      "speaker": "mother",
+      "scene": "S05",
+      "at": 345.6,
+      "to": 350.4,
+      "text": "سفره آماده است! همه دور آن جمع شوید.",
+      "file": "s05-37.mp3"
+    },
+    {
+      "speaker": "mother",
+      "scene": "S05",
+      "at": 350.8,
+      "to": 355.2,
+      "text": "نوروز مبارک!",
+      "file": "s05-38.mp3"
+    },
+    {
+      "speaker": "alex",
+      "scene": "S05",
+      "at": 356.0,
+      "to": 361.4,
+      "text": "Do you like Nowruz?",
+      "file": "s05-39.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S05",
+      "at": 362.4,
+      "to": 370.6,
+      "text": "Yes, I do! مادرم بهترین سبزی‌پلو را می‌پزد.",
+      "file": "s05-40.mp3"
+    },
+    {
+      "speaker": "mother",
+      "scene": "S05",
+      "at": 372.4,
+      "to": 378.6,
+      "text": "Does Alex like sabzi polo?",
+      "file": "s05-41.mp3"
+    },
+    {
+      "speaker": "alex",
+      "scene": "S05",
+      "at": 379.0,
+      "to": 385.0,
+      "text": "Yes, he does. خیلی هم!",
+      "file": "s05-42.mp3"
+    },
+    {
+      "speaker": "alex",
+      "scene": "S05",
+      "at": 386.4,
+      "to": 391.4,
+      "text": "And this is my haft-sin plate.",
+      "file": "s05-43.mp3"
+    },
+    {
+      "speaker": "mother",
+      "scene": "S05",
+      "at": 392.4,
+      "to": 397.0,
+      "text": "این سبزهٔ ماست؛ هر روز به آن آب می‌دهم.",
+      "file": "s05-44.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S05",
+      "at": 397.2,
+      "to": 401.0,
+      "text": "و این آینهٔ من است، مال مادربزرگ است.",
+      "file": "s05-45.mp3"
+    },
+    {
+      "speaker": "mother",
+      "scene": "S05",
+      "at": 402.0,
+      "to": 407.0,
+      "text": "بنشینید؛ چای آماده است.",
+      "file": "s05-46.mp3"
+    },
+    {
+      "speaker": "sara",
+      "scene": "S05",
+      "at": 407.4,
+      "to": 410.6,
+      "text": "پس همه‌چیز آماده است!",
+      "file": "s05-47.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S06",
+      "at": 418.6,
+      "to": 424.4,
+      "text": "وقت آزمون است. هر جمله را با دقت بخوانید.",
+      "file": "s06-48.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S06",
+      "at": 497.8,
+      "to": 501.6,
+      "text": "آفرین! حالا می‌توانید با do و does پرسش بسازید.",
+      "file": "s06-49.mp3"
+    },
+    {
+      "speaker": "teacher",
+      "scene": "S06",
+      "at": 502.0,
+      "to": 503.9,
+      "text": "و صفت‌های ملکی را در جمله به کار ببرید.",
+      "file": "s06-50.mp3"
+    }
+  ]
+}

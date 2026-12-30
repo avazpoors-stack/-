@@ -64,6 +64,31 @@ node studio/cli.mjs render projects/nowruz/scenes/film.mjs \
 مستر ۱۰۸۰p ≈ ۶ فریم بر ثانیه. یعنی ۱۲٬۰۹۶ فریم مستر ≈ ۳۳ دقیقه رندر. برای همین
 همیشه اول پروکسی، بعد فقط نماهای تأییدشده با کیفیت نهایی.
 
+## صدا
+
+فیلم، تصویر قفل‌شده است؛ صدا لایه‌ای جدا و قابل جای‌گذاری است:
+
+```
+vo.json             ۵۰ خط گفتار: گوینده، متن، و پنجرهٔ زمانی‌ای که تصویر برایش انیمیت شد
+renders/vo/lines/   یک فایل برای هر خط (s01-01.mp3 …)، به ترتیب فیلم
+tools/vo-assemble.mjs   هر کلیپ را در پنجرهٔ خودش می‌نشاند، با atempo تا ۱٫۴۵×
+renders/bed.wav     موسیقی بی‌کلام (cli temp-bed) — ۲۴- LUFS، داکینگ ۱۲ دسی‌بل
+```
+
+```bash
+node tools/vo-assemble.mjs                       # → renders/voice.wav
+node studio/cli.mjs mix --voice renders/voice.wav \
+  --music renders/bed-norm.wav --out renders/mix.wav --duck 12 --music-gain -4
+node studio/cli.mjs normalize renders/mix.wav --out renders/mix-norm.wav --target -14
+node studio/cli.mjs mux --video renders/nowruz-master.mp4 \
+  --audio renders/mix-norm.wav --out renders/nowruz-final.mp4 --target -14
+node studio/cli.mjs verify renders/nowruz-final.mp4 --profile youtube
+```
+
+قاعده: هر خط یک فایل. یک «تیک» چندخطی را نمی‌شود با اطمینان برید — گفتار در
+داخل جمله هم نفس می‌گیرد، و خطی که اشتباه بریده شود بدتر از خط بی‌صداست.
+اگر خطی از پنجره‌اش بلندتر باشد، ابزار آن را گزارش می‌کند؛ گزارش، بخشی از QC است.
+
 ## جایی که باید دست ببرید
 
 1. **صدا.** فیلم فعلاً بی‌صدا است. ۳۲ خط گفتار در `script.md` آمادهٔ ضبط است؛

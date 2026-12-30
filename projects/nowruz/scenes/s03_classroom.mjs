@@ -17,8 +17,8 @@ export const meta = { id: 'S03', title: 'کلاس درس', duration: 104 };
 
 const T = {
   askSara: 8,
-  alexWrong: 22,
-  alexWrongChip: 24.4,
+  alexWrong: 26,
+  alexWrongChip: 26.6,
   teacherFix: 31,
   doDoesCard: 34,
   alexRight: 46,
@@ -95,12 +95,12 @@ const sara = performance({
   seed: 0.8,
   lines: [
     { at: 14.2, to: 18.0, text: 'بله، خیلی!' },
-    { at: 60.0, to: 63.0, text: 'بله، خیلی دوست دارم.' },
+    { at: 66.4, to: 69.4, text: 'بله، خیلی دوست دارم.' },
   ],
   gestures: [
     { at: 14.0, dur: 3.2, type: 'nod' },
     { at: 48.0, dur: 2.0, type: 'clap' },
-    { at: 60.0, dur: 3.0, type: 'present' },
+    { at: 66.4, dur: 3.0, type: 'present' },
   ],
   looks: [
     { at: 0.6, to: [-0.8, 0], hold: 20 },
@@ -121,13 +121,13 @@ const alex = performance({
   seed: 1.6,
   lines: [
     { at: 18.8, to: 22.6, text: 'خانم، من می‌توانم بپرسم؟' },
-    { at: 22.4, to: 26.0, text: 'Does you like haft-sin?' },
+    { at: 26.2, to: 29.8, text: 'Does you like haft-sin?' },
     { at: 46.6, to: 50.6, text: 'Do you like haft-sin?' },
-    { at: 82.0, to: 84.6, text: 'Yes, he does.' },
+    { at: 84.8, to: 87.4, text: 'Yes, they do.' },
   ],
   gestures: [
-    { at: 18.4, dur: 5.4, type: 'raise' }, // hand up while he asks
-    { at: 26.4, dur: 3.0, type: 'lower' }, // down after the mistake
+    { at: 18.4, dur: 11.0, type: 'raise' }, // hand stays up through the question
+    { at: 30.0, dur: 3.0, type: 'lower' }, // down after the mistake
     { at: 45.8, dur: 6.0, type: 'raise' }, // up again for the second try
     { at: 52.4, dur: 2.6, type: 'lower' },
     { at: 78.0, dur: 2.0, type: 'shrug' },
@@ -211,6 +211,8 @@ export default function s03(t, offset = 0) {
     line(lt, { text: 'البته، بپرس.', name: 'آموزگار', from: 22.8, to: 25.4, y: 900, w: 1180 }),
     line(lt, { text: 'دقت کنید؛ «you» با «do» می‌آید، نه با «does».', name: 'آموزگار', from: 31.4, to: 38.4, y: 900, w: 1240, size: 36 }),
     line(lt, { text: 'Do you like haft-sin?', name: 'الکس', from: T.alexRight + 0.6, to: T.alexRight + 4.6, y: 900, w: 1180 }),
+    line(lt, { text: 'بله، خیلی دوست دارم.', name: 'سارا', from: 66.4, to: 69.4, y: 900, w: 1180 }),
+    line(lt, { text: 'Yes, they do.', name: 'الکس', from: 84.8, to: 87.4, y: 900, w: 1180 }),
     drillLine ? caption({ x: 900, y: 760, w: 900, size: 40, name: 'آموزگار', children: drillLine }) : null,
     lt >= T.summary
       ? g({ opacity: clamp(norm(lt, T.summary, T.summary + 0.6)) }, caption({ x: 150, y: 880, w: 1240, size: 36, name: 'آموزگار', children: 'در پرسش بله/خیر، صدا در پایان بالا می‌رود. ↗' }))

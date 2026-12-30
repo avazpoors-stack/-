@@ -70,10 +70,10 @@ const sara = performance({
   ],
   lines: [
     { at: 3.2, to: 10.6, text: 'مامان، امروز در کلاس باید درباره‌ی نوروز انگلیسی حرف بزنیم.' },
-    { at: 12.4, to: 16.0, text: 'My mother cook sabzi polo.' },
+    { at: 13.6, to: 16.8, text: 'My mother cook sabzi polo.' },
     { at: 21.6, to: 24.4, text: 'درست بود؟' },
     { at: 56.4, to: 64.0, text: 'My mother cooks sabzi polo every Nowruz.' },
-    { at: 92.0, to: 95.0, text: 'دارم می‌روم! امروز روز خوبی است.' },
+    { at: 92.6, to: 95.4, text: 'دارم می‌روم! امروز روز خوبی است.' },
   ],
   gestures: [
     { at: 4.0, dur: 2.6, type: 'present' },
@@ -110,9 +110,9 @@ export default function s02(t, offset = 0) {
 
   const bubble = bubbleVisible
     ? bubbleEn({
-        x: 300,
-        y: 210,
-        w: 660,
+        x: 700,
+        y: 128,
+        w: 700,
         text: corrected ? 'My mother cooks sabzi polo.' : 'My mother cook sabzi polo.',
         hl: corrected ? ['cooks'] : ['cook'],
         state: corrected ? 'good' : 'bad',
@@ -185,7 +185,7 @@ export default function s02(t, offset = 0) {
       : null,
     line(lt, { text: 'و برای «نه» گفتن: she does not → she doesn’t.', name: 'آموزگار', from: T.negative + 0.6, to: T.negative + 7.2, y: 900, w: 1240, size: 36 }),
     line(lt, { text: 'حالا برو، دیرت نشود!', name: 'مادر', from: 88.2, to: 92.4, x: 420, y: 900, w: 760 }),
-    lt > 92 ? g({ opacity: clamp(norm(lt, 92, 93)) }, caption({ x: 460, y: 880, w: 1000, size: 34, name: 'سارا', children: 'دارم می‌روم! امروز روز خوبی است.' })) : null,
+    lt > 92.6 ? g({ opacity: clamp(norm(lt, 92.6, 93.4)) }, caption({ x: 460, y: 880, w: 1000, size: 34, name: 'سارا', children: 'دارم می‌روم! امروز روز خوبی است.' })) : null,
     grade({ warm: 0.14, vig: 0.32 }),
   ];
 
