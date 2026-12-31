@@ -50,11 +50,12 @@ const sara = performance({
     { at: 40.6, dur: 1.5, fromX: 560, toX: 720 }, // a step back
     { at: 48.0, dur: 2.6, fromX: 720, toX: 2080 }, // runs out to the kitchen
   ],
+  // One line per caption, same words: the mouth and the recording are built from
+  // these times, so a line that drifts here drifts everywhere.
   lines: [
-    { at: 6.4, to: 12.2, text: 'خانه‌ی ما تمیز و بوی سنبل دارد. من این هفته را دوست دارم.' },
-    { at: 12.8, to: 19.8, text: 'مادرم سبزی‌پلو می‌پزد، من هم کمک می‌کنم.' },
-    { at: 20.4, to: 26.6, text: 'هر سال همه‌ی فامیل به خانه‌ی ما می‌آیند.' },
-    { at: 31.6, to: 38.4, text: 'این سنبلِ من است. عطرش همه‌ی خانه را پر کرده.' },
+    { at: 12.0, to: 19.6, text: 'خانه‌ی ما تمیز و بوی سنبل دارد. من این هفته را دوست دارم.' },
+    { at: 20.4, to: 28.2, text: 'مادرم سبزی‌پلو می‌پزد. من هم کمک می‌کنم.' },
+    { at: 31.4, to: 39.2, text: 'این سنبلِ من است. عطرش همه‌ی خانه را پر کرده.' },
     { at: 44.4, to: 47.2, text: 'می‌آیم مامان!' },
   ],
   gestures: [

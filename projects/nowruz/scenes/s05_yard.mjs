@@ -123,7 +123,7 @@ export default function s05(t, offset = 0) {
       ? bubbleEn({ x: 1150, y: 230, w: 660, text: 'Do you like Nowruz?', hl: ['Do'], state: 'plain', t: clamp((lt - T.alexQ + 0.3) / 0.5), tail: 'right', sub: 'نوروز را دوست داری؟' })
       : null,
     lt >= T.saraA && lt < T.momQ + 1
-      ? bubbleEn({ x: 250, y: 250, w: 620, text: 'Yes, I do. And my mother cooks the best sabzi polo!', hl: ['do', 'my'], state: 'plain', t: clamp((lt - T.saraA) / 0.5), tail: 'left', size: 30 })
+      ? bubbleEn({ x: 400, y: 112, w: 1010, text: 'Yes, I do. And my mother cooks the best sabzi polo!', hl: ['do', 'my'], state: 'plain', t: clamp((lt - T.saraA) / 0.5), tail: 'left', size: 30 })
       : null,
     lt >= T.momQ && lt < T.poss + 2
       ? bubbleEn({ x: 640, y: 230, w: 700, text: 'Does Alex like sabzi polo?', hl: ['Does'], state: 'plain', t: clamp((lt - T.momQ) / 0.5), tail: 'left', size: 32 })

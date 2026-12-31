@@ -65,7 +65,7 @@ const HELP = `badane studio — deterministic vector animation pipeline
   loudness<file>               integrated LUFS + true peak
   normalize <file>             two-pass loudnorm      --out x.wav [--target -14]
   mix     --voice --music      ducked VO bed         --out x.wav [--duck 12]
-  mux     --video --audio      final master          --out x.mp4 [--target -14]
+  mux     --video --audio      final master          --out x.mp4 [--target -14] [--true-peak -1.5]
   temp-bed                     royalty-free temp bed --out bed.wav [--duration 14]
   verify  <file>               delivery QC           --profile youtube|reels|square|master|review [--duration 14.4]
   new     <dir>                scaffold a project from templates/project
@@ -197,6 +197,9 @@ async function main() {
         audio: flags.audio,
         output: flags.out || 'renders/final.mp4',
         target: num(flags.target, -14),
+        // AAC adds inter-sample peaks on the way out, so aim a little under the
+        // delivery ceiling instead of landing exactly on it.
+        truePeak: num(flags['true-peak'], -1.5),
         crf: num(flags.crf, 18),
       });
       const p = await probe(r);

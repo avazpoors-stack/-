@@ -2,41 +2,6 @@
  "_note": "Written by tools/vo-assemble.mjs — spoken length of each recorded line, keyed by text. Read by projects/nowruz/timing.mjs for lip-sync.",
  "lines": [
   {
-   "scene": "S01",
-   "speaker": "sara",
-   "at": 6.4,
-   "speak": 5.351,
-   "text": "خانه‌ی ما تمیز و بوی سنبل دارد. من این هفته را دوست دارم."
-  },
-  {
-   "scene": "S01",
-   "speaker": "sara",
-   "at": 12.8,
-   "speak": 3.904,
-   "text": "مادرم سبزی‌پلو می‌پزد، من هم کمک می‌کنم."
-  },
-  {
-   "scene": "S01",
-   "speaker": "sara",
-   "at": 20.4,
-   "speak": 3.128,
-   "text": "هر سال همه‌ی فامیل به خانه‌ی ما می‌آیند."
-  },
-  {
-   "scene": "S01",
-   "speaker": "sara",
-   "at": 31.6,
-   "speak": 4.043,
-   "text": "این سنبلِ من است. عطرش همه‌ی خانه را پر کرده."
-  },
-  {
-   "scene": "S01",
-   "speaker": "sara",
-   "at": 44.4,
-   "speak": 1.255,
-   "text": "می‌آیم مامان!"
-  },
-  {
    "scene": "S02",
    "speaker": "sara",
    "at": 61.2,

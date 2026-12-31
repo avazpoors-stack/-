@@ -1,5 +1,5 @@
 {
-  "_note": "Each character has one dedicated voice, chosen in a listening test: sara voice-04, mother voice-08, teacher voice-06, alex voice-07. No two characters share a voice. One clip per line in renders/vo/lines/<file>; tools/vo-assemble.mjs tempo-fits each clip into its window.",
+  "_note": "Each character has one dedicated voice: sara voice-04, mother voice-08, teacher voice-06, alex voice-07, plus a separate narrator (first and last line of S01) still to be cast. Every line here quotes the caption that is on screen at that moment, character for character. One clip per line in projects/nowruz/audio/lines/<file>.",
   "voices": {
     "sara": "voice-04",
     "mother": "voice-08",
@@ -13,44 +13,60 @@
   ],
   "lines": [
     {
-      "speaker": "sara",
       "scene": "S01",
+      "speaker": "narrator",
       "at": 6.4,
-      "to": 12.2,
-      "text": "خانه‌ی ما تمیز و بوی سنبل دارد. من این هفته را دوست دارم.",
+      "to": 11.8,
+      "text": "هر سال، خانواده‌ی من نوروز را جشن می‌گیرند.",
       "file": "s01-01.mp3"
     },
     {
-      "speaker": "sara",
       "scene": "S01",
-      "at": 12.8,
-      "to": 19.8,
-      "text": "مادرم سبزی‌پلو می‌پزد، من هم کمک می‌کنم.",
+      "speaker": "sara",
+      "at": 12.0,
+      "to": 19.6,
+      "text": "خانه‌ی ما تمیز و بوی سنبل دارد. من این هفته را دوست دارم.",
       "file": "s01-02.mp3"
     },
     {
-      "speaker": "sara",
       "scene": "S01",
+      "speaker": "sara",
       "at": 20.4,
-      "to": 26.6,
-      "text": "هر سال همه‌ی فامیل به خانه‌ی ما می‌آیند.",
+      "to": 28.2,
+      "text": "مادرم سبزی‌پلو می‌پزد. من هم کمک می‌کنم.",
       "file": "s01-03.mp3"
     },
     {
-      "speaker": "sara",
       "scene": "S01",
-      "at": 31.6,
-      "to": 38.4,
+      "speaker": "sara",
+      "at": 31.4,
+      "to": 39.2,
       "text": "این سنبلِ من است. عطرش همه‌ی خانه را پر کرده.",
       "file": "s01-04.mp3"
     },
     {
-      "speaker": "sara",
       "scene": "S01",
+      "speaker": "mother",
+      "at": 40.6,
+      "to": 44.2,
+      "text": "سارا! صبحانه آماده است!",
+      "file": "s01-05.mp3"
+    },
+    {
+      "scene": "S01",
+      "speaker": "sara",
       "at": 44.4,
       "to": 47.2,
       "text": "می‌آیم مامان!",
-      "file": "s01-05.mp3"
+      "file": "s01-06.mp3"
+    },
+    {
+      "scene": "S01",
+      "speaker": "narrator",
+      "at": 51.0,
+      "to": 57.4,
+      "text": "و بعد از نوروز، همه‌چیز تازه می‌شود.",
+      "file": "s01-07.mp3"
     },
     {
       "speaker": "sara",
