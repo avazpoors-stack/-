@@ -210,6 +210,76 @@
    "at": 267,
    "speak": 5.755,
    "text": "حال ساده برای کاری است که هر روز یا هر سال تکرار می‌شود."
+  },
+  {
+   "scene": "S04",
+   "speaker": "teacher",
+   "at": 282,
+   "speak": 5.755,
+   "text": "برای نه گفتن، don’t یا doesn’t پیش از فعل می‌آید."
+  },
+  {
+   "scene": "S04",
+   "speaker": "teacher",
+   "at": 291.4,
+   "speak": 7.436,
+   "text": "doesn’t برای he و she و it است؛ s از فعل به does می‌رود."
+  },
+  {
+   "scene": "S04",
+   "speaker": "teacher",
+   "at": 304,
+   "speak": 6.702,
+   "text": "صفت ملکی می‌گوید چیز مالِ کیست: my، your، her، our."
+  },
+  {
+   "scene": "S04",
+   "speaker": "teacher",
+   "at": 321,
+   "speak": 6,
+   "text": "حالا یک نفس بکشید و همان جمله‌ها را یک بار بخوانید."
+  },
+  {
+   "scene": "S04",
+   "speaker": "teacher",
+   "at": 327.6,
+   "speak": 4.67,
+   "text": "و در پرسش بله/خیر، صدا بالا می‌رود."
+  },
+  {
+   "scene": "S04",
+   "speaker": "teacher",
+   "at": 334,
+   "speak": 3.309,
+   "text": "حالا برویم سر سفره؛ زنگ خورد."
+  },
+  {
+   "scene": "S05",
+   "speaker": "mother",
+   "at": 345.6,
+   "speak": 4.043,
+   "text": "سفره آماده است! همه دور آن جمع شوید."
+  },
+  {
+   "scene": "S05",
+   "speaker": "mother",
+   "at": 350.8,
+   "speak": 2.043,
+   "text": "نوروز مبارک!"
+  },
+  {
+   "scene": "S05",
+   "speaker": "alex",
+   "at": 356,
+   "speak": 2.394,
+   "text": "Do you like Nowruz?"
+  },
+  {
+   "scene": "S05",
+   "speaker": "sara",
+   "at": 362.4,
+   "speak": 4.394,
+   "text": "Yes, I do! مادرم بهترین سبزی‌پلو را می‌پزد."
   }
  ]
 }
