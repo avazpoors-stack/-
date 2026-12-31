@@ -140,6 +140,76 @@
    "at": 185.4,
    "speak": 4.809,
    "text": "دقت کنید؛ you با do می‌آید، نه با does."
+  },
+  {
+   "scene": "S03",
+   "speaker": "alex",
+   "at": 200.6,
+   "speak": 1.489,
+   "text": "Do you like haft-sin?"
+  },
+  {
+   "scene": "S03",
+   "speaker": "teacher",
+   "at": 212.4,
+   "speak": 4.989,
+   "text": "و دربارهٔ سارا؟ Does she like it؟ بله، she does."
+  },
+  {
+   "scene": "S03",
+   "speaker": "sara",
+   "at": 220.4,
+   "speak": 2.362,
+   "text": "بله، خیلی دوست دارم."
+  },
+  {
+   "scene": "S03",
+   "speaker": "teacher",
+   "at": 224.5,
+   "speak": 1.904,
+   "text": "Do you like Nowruz?"
+  },
+  {
+   "scene": "S03",
+   "speaker": "teacher",
+   "at": 229.5,
+   "speak": 1.904,
+   "text": "Does Sara like fish?"
+  },
+  {
+   "scene": "S03",
+   "speaker": "teacher",
+   "at": 234.5,
+   "speak": 1.851,
+   "text": "Do they help their mother?"
+  },
+  {
+   "scene": "S03",
+   "speaker": "alex",
+   "at": 238.8,
+   "speak": 2.309,
+   "text": "Yes, they do."
+  },
+  {
+   "scene": "S03",
+   "speaker": "teacher",
+   "at": 242,
+   "speak": 5.074,
+   "text": "در پرسش بله/خیر، صدا در پایان بالا می‌رود."
+  },
+  {
+   "scene": "S04",
+   "speaker": "teacher",
+   "at": 258.6,
+   "speak": 6.298,
+   "text": "سه چیز را با هم ببینیم؛ هر سه از همین داستان آمده‌اند."
+  },
+  {
+   "scene": "S04",
+   "speaker": "teacher",
+   "at": 267,
+   "speak": 5.755,
+   "text": "حال ساده برای کاری است که هر روز یا هر سال تکرار می‌شود."
   }
  ]
 }
