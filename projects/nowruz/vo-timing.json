@@ -70,6 +70,76 @@
    "at": 82.8,
    "speak": 5.8,
    "text": "تقریباً! cook برای من است، برای مادرت cooks است."
+  },
+  {
+   "scene": "S02",
+   "speaker": "sara",
+   "at": 114.4,
+   "speak": 2.713,
+   "text": "My mother cooks sabzi polo every Nowruz."
+  },
+  {
+   "scene": "S02",
+   "speaker": "mother",
+   "at": 146.2,
+   "speak": 2.989,
+   "text": "حالا برو، دیرت نشود!"
+  },
+  {
+   "scene": "S02",
+   "speaker": "sara",
+   "at": 150.6,
+   "speak": 2.8,
+   "text": "دارم می‌روم! امروز روز خوبی است."
+  },
+  {
+   "scene": "S03",
+   "speaker": "teacher",
+   "at": 157.2,
+   "speak": 4.532,
+   "text": "امروز دربارهٔ نوروز انگلیسی حرف می‌زنیم."
+  },
+  {
+   "scene": "S03",
+   "speaker": "teacher",
+   "at": 162,
+   "speak": 2.394,
+   "text": "Do you like haft-sin, Sara?"
+  },
+  {
+   "scene": "S03",
+   "speaker": "sara",
+   "at": 168.2,
+   "speak": 1.766,
+   "text": "بله، خیلی!"
+  },
+  {
+   "scene": "S03",
+   "speaker": "alex",
+   "at": 172.8,
+   "speak": 3.447,
+   "text": "خانم، من می‌توانم بپرسم؟"
+  },
+  {
+   "scene": "S03",
+   "speaker": "teacher",
+   "at": 176.8,
+   "speak": 2.17,
+   "text": "البته، بپرس."
+  },
+  {
+   "scene": "S03",
+   "speaker": "alex",
+   "at": 180.2,
+   "speak": 2.255,
+   "text": "Does you like haft-sin?"
+  },
+  {
+   "scene": "S03",
+   "speaker": "teacher",
+   "at": 185.4,
+   "speak": 4.809,
+   "text": "دقت کنید؛ you با do می‌آید، نه با does."
   }
  ]
 }

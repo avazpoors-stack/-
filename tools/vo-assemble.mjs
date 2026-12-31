@@ -6,7 +6,7 @@
  * sentences too), and a mis-cut line is worse than no line at all. One file per
  * line means the only unknowns are duration and level, and both are measurable.
  *
- *   renders/vo/lines/<scene>-<nn>.mp3   →   renders/voice.wav (504 s, mono 48k)
+ *   projects/nowruz/audio/lines/<scene>-<nn>.mp3  →  renders/voice.wav (504 s, mono 48k)
  *
  * A line that is longer than its window is tempo-fitted up to 1.45×; if it still
  * does not fit, it is allowed to run into the following gap rather than lose a
@@ -28,7 +28,9 @@ const flag = (name, dflt) => {
 
 const projectDir = path.resolve(REPO_ROOT, flag('project', 'projects/nowruz'));
 const voDir = path.resolve(REPO_ROOT, flag('vo', 'renders/vo'));
-const linesDir = path.join(voDir, 'lines');
+// Clips live in the repo, not in renders/: a recording costs a speech
+// generation and cannot be rebuilt by re-running a command.
+const linesDir = path.resolve(REPO_ROOT, flag('lines', path.join(path.relative(REPO_ROOT, projectDir), 'audio/lines')));
 const segDir = path.join(voDir, 'seg');
 const outFile = path.resolve(REPO_ROOT, flag('out', 'renders/voice.wav'));
 const totalDur = Number(flag('total', 504));

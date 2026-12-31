@@ -72,7 +72,7 @@ node studio/cli.mjs render projects/nowruz/scenes/film.mjs \
 vo.json             ۵۰ خط گفتار: گوینده، متن، و پنجرهٔ زمانی‌ای که تصویر برایش انیمیت شد
  vo-timing.json      طول واقعیِ *شنیده‌شدن* هر خط (خروجی tools/vo-assemble.mjs)
  timing.mjs          همین جدول را به cast.mjs می‌دهد تا لب‌ها با صدا بخوابند، نه با کپشن
-renders/vo/lines/   یک فایل برای هر خط (s01-01.mp3 …)، به ترتیب فیلم
+audio/lines/        یک فایل برای هر خط (s01-01.mp3 …)، به ترتیب فیلم — در ریپو می‌ماند، چون ضبطش قابل بازتولید نیست
 tools/vo-assemble.mjs   هر کلیپ را در پنجرهٔ خودش می‌نشاند، با atempo تا ۱٫۴۵×
 renders/bed.wav     موسیقی بی‌کلام (cli temp-bed) — ۲۴- LUFS، داکینگ ۱۲ دسی‌بل
 ```
