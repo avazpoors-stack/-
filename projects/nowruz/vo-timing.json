@@ -280,6 +280,76 @@
    "at": 362.4,
    "speak": 4.394,
    "text": "Yes, I do! مادرم بهترین سبزی‌پلو را می‌پزد."
+  },
+  {
+   "scene": "S05",
+   "speaker": "mother",
+   "at": 372.4,
+   "speak": 3.309,
+   "text": "Does Alex like sabzi polo?"
+  },
+  {
+   "scene": "S05",
+   "speaker": "alex",
+   "at": 379,
+   "speak": 2.766,
+   "text": "Yes, he does. خیلی هم!"
+  },
+  {
+   "scene": "S05",
+   "speaker": "alex",
+   "at": 386.4,
+   "speak": 2.362,
+   "text": "And this is my haft-sin plate."
+  },
+  {
+   "scene": "S05",
+   "speaker": "mother",
+   "at": 392.4,
+   "speak": 4.6,
+   "text": "این سبزهٔ ماست؛ هر روز به آن آب می‌دهم."
+  },
+  {
+   "scene": "S05",
+   "speaker": "sara",
+   "at": 397.2,
+   "speak": 3.713,
+   "text": "و این آینهٔ من است، مال مادربزرگ است."
+  },
+  {
+   "scene": "S05",
+   "speaker": "mother",
+   "at": 402,
+   "speak": 3.394,
+   "text": "بنشینید؛ چای آماده است."
+  },
+  {
+   "scene": "S05",
+   "speaker": "sara",
+   "at": 407.4,
+   "speak": 2.309,
+   "text": "پس همه‌چیز آماده است!"
+  },
+  {
+   "scene": "S06",
+   "speaker": "teacher",
+   "at": 418.6,
+   "speak": 4.394,
+   "text": "وقت آزمون است. هر جمله را با دقت بخوانید."
+  },
+  {
+   "scene": "S06",
+   "speaker": "teacher",
+   "at": 497.8,
+   "speak": 3.8,
+   "text": "آفرین! حالا می‌توانید با do و does پرسش بسازید."
+  },
+  {
+   "scene": "S06",
+   "speaker": "teacher",
+   "at": 502,
+   "speak": 1.9,
+   "text": "و صفت‌های ملکی را در جمله به کار ببرید."
   }
  ]
 }
