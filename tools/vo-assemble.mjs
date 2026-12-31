@@ -33,11 +33,15 @@ const voDir = path.resolve(REPO_ROOT, flag('vo', 'renders/vo'));
 const linesDir = path.resolve(REPO_ROOT, flag('lines', path.join(path.relative(REPO_ROOT, projectDir), 'audio/lines')));
 const segDir = path.join(voDir, 'seg');
 const outFile = path.resolve(REPO_ROOT, flag('out', 'renders/voice.wav'));
-const totalDur = Number(flag('total', 504));
+const flagTotal = Number(flag('total', 0));
 fs.mkdirSync(segDir, { recursive: true });
 
 const ff = ffmpegPath();
 const manifest = JSON.parse(fs.readFileSync(path.join(projectDir, 'vo.json'), 'utf8'));
+// The film's length lives in vo.json so the voice track cannot drift from the picture.
+// The film's length lives in vo.json, so the voice track cannot drift from the picture.
+const totalDur = flagTotal || manifest.duration;
+if (!totalDur) throw new Error('no --total and no duration in vo.json');
 const ordered = [...manifest.lines].sort((a, b) => a.at - b.at);
 
 const ffReport = (a) => spawnSync(ff, a, { encoding: 'utf8' }).stderr || '';

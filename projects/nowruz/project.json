@@ -6,7 +6,7 @@
   "width": 1920,
   "height": 1080,
   "fps": 24,
-  "target_duration": 504,
+  "target_duration": 515,
   "language": "fa",
   "audience": "دانش‌آموز پایهٔ نهم، سطح A1+/A2",
   "source_lesson": "Prospect 3, Lesson 3 — Festivals and Ceremonies (پایهٔ نهم، درس سوم)",
@@ -28,11 +28,29 @@
     "wall": "#F1DCC0",
     "floor": "#D3A876"
   },
-  "fonts": ["Vazirmatn"],
+  "fonts": [
+    "Vazirmatn"
+  ],
   "deliverables": [
-    { "name": "master", "profile": "master", "width": 1920, "height": 1080 },
-    { "name": "youtube", "profile": "youtube", "width": 1920, "height": 1080 },
-    { "name": "class-proxy", "profile": "review", "width": 960, "height": 540, "note": "برای بازبینی سریع معلم" }
+    {
+      "name": "master",
+      "profile": "master",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "name": "youtube",
+      "profile": "youtube",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "name": "class-proxy",
+      "profile": "review",
+      "width": 960,
+      "height": 540,
+      "note": "برای بازبینی سریع معلم"
+    }
   ],
   "gates": {
     "script_locked": true,

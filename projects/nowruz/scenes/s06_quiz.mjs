@@ -17,7 +17,7 @@ import { clamp, norm } from '#studio/time.mjs';
 import { quizCard, quizBeat, faText, BRAND } from '#studio/teach.mjs';
 import { performance, line, grade } from './cast.mjs';
 
-export const meta = { id: 'S06', title: 'آزمون', duration: 86 };
+export const meta = { id: 'S06', title: 'آزمون', duration: 97 };
 
 const QUESTIONS = [
   {
@@ -78,8 +78,8 @@ const teacher = performance({
   gestures: beats(),
   lines: [
     { at: 0.6, to: 6.4, text: 'وقت آزمون است. هر جمله را با دقت بخوانید.' },
-    { at: QUIZ_END + 0.8, to: QUIZ_END + 4.6, text: 'آفرین! حالا می‌توانید با do و does پرسش بسازید.' },
-    { at: QUIZ_END + 5.0, to: QUIZ_END + 9.4, text: 'و صفت‌های ملکی را در جمله به کار ببرید.' },
+    { at: QUIZ_END + 0.8, to: QUIZ_END + 7.6, text: 'آفرین! حالا می‌توانید با do و does پرسش بسازید.' },
+    { at: QUIZ_END + 8.0, to: QUIZ_END + 14.6, text: 'و صفت‌های ملکی را در جمله به کار ببرید.' },
   ],
   looks: [
     { at: 0.2, to: [-0.8, 0], hold: 6 },
@@ -148,8 +148,9 @@ export default function s06(t, offset = 0) {
           faText({ x: 1600, y: 500, children: 'و صفت‌های ملکی را در جمله به کار ببرید.', size: 40, weight: 500, fill: '#F7F4EC' }))
       : null,
 
-    line(lt, { text: 'آفرین! حالا می‌توانید با do و does پرسش بسازید.', name: 'آموزگار', from: QUIZ_END + 0.8, to: QUIZ_END + 4.6, y: 900, w: 1240, size: 36 }),
-    line(lt, { text: 'و صفت‌های ملکی را در جمله به کار ببرید.', name: 'آموزگار', from: QUIZ_END + 5.0, to: QUIZ_END + 9.4, y: 900, w: 1240, size: 36 }),
+    // No captions on the closing two lines: the card already carries the text,
+    // and a caption under a card that says the same thing is just noise. The
+    // mouth still moves — the performance has its own `lines`.
 
     grade({ warm: 0.05, vig: 0.42 }),
   ];
