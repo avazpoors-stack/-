@@ -130,6 +130,7 @@ ${[0, 1, 2, 3, 4, 5, 6]
 - قواعد و کارهای باز: [\`HANDOFF.md\`](HANDOFF.md)
 - دیزاین و لحن هشت صدا: [\`voices.md\`](voices.md)
 - قانون واژگان و قوس فصل: [\`README.md\`](README.md)
+- پوششِ واژگانِ هر درس: [\`coverage.md\`](coverage.md)
 - ساخت، صدا، رندر: [\`production.md\`](production.md)
 - فیلم‌نامه‌ها: ${episodes.map((e) => `[\`${e.file}\`](${e.file})`).join(' · ')}
 - داده: [\`season-1.csv\`](season-1.csv) · [\`characters.csv\`](characters.csv) · [\`vocabulary.csv\`](vocabulary.csv)
