@@ -1,4 +1,11 @@
-# «جادوی نوروز» — پروژهٔ نمونهٔ موتور آموزشی
+# «جادوی نوروز» — قسمت ۳ سریال «خانهٔ سارا»
+
+> این پروژه همان **قسمت سوم** سریال است: فیلم‌نامهٔ فصل [`docs/series/ep-03.md`](../../docs/series/ep-03.md)،
+> دیزاین و لحن صداها [`docs/series/voices.md`](../../docs/series/voices.md)، فهرست فصل
+> [`docs/series/INDEX.md`](../../docs/series/INDEX.md). کارهای باقی‌ماندهٔ این قسمت در
+> [`docs/series/production.md`](../../docs/series/production.md) §۵.
+>
+> پایین‌تر، همان سند از دیدِ موتور رندر است: چطور یک درس به فیلم تبدیل می‌شود.
 
 **Prospect 3 (پایهٔ نهم) · درس ۳: «Festivals and Ceremonies»** · ۸ دقیقه و ۲۴ ثانیه · ۱۹۲۰×۱۰۸۰ · ۲۴ فریم
 

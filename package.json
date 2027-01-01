@@ -12,7 +12,12 @@
     "doctor": "node studio/cli.mjs doctor",
     "check": "node studio/cli.mjs check",
     "demo": "bash tools/build-demo.sh",
-    "still": "node studio/cli.mjs still studio/scenes/demo.mjs --time 1.6 --out renders/still.png"
+    "still": "node studio/cli.mjs still studio/scenes/demo.mjs --time 1.6 --out renders/still.png",
+    "series": "node tools/series-index.mjs",
+    "vocab": "for f in docs/series/ep-*.md; do n=$(basename $f .md | sed 's/ep-0*//'); node tools/vocab-check.mjs $f --episode $n || exit 1; done",
+    "budget": "node tools/script-budget.mjs docs/series",
+    "voices": "node tools/voice-check.mjs docs/series",
+    "gates": "npm run vocab && npm run budget && npm run voices && node tools/series-index.mjs --check && node studio/cli.mjs check"
   },
   "license": "MIT"
 }

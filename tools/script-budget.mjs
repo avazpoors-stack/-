@@ -17,36 +17,24 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { estimate, beatsOf, mmss } from './lib/estimate.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 
-const CALIBRATION = 2.18; // film seconds per second of speech (episode 3: 236 s → 515 s)
-const CHARS_PER_SEC = 13.0; // Persian speech, measured on the episode-3 voice track
-const GAP = 1.1; // air around each line, seconds
 const MIN = 450; // 7:30
 const MAX = 570; // 9:30
 
-const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
-
 function budget(file) {
   const src = fs.readFileSync(file, 'utf8');
-  const lines = src.split('\n').filter((l) => /^\*\*[^*]+:\*\*/.test(l));
-  const chars = lines.reduce((n, l) => n + l.replace(/[`«»—…]/g, '').length, 0);
-  const speech = chars / CHARS_PER_SEC + GAP * lines.length;
-  const film = speech * CALIBRATION;
-
-  const fa = (d) => d.replace(/[۰-۹]/g, (c) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));
-  const beats = [...src.matchAll(/^## [۰-۹\d]+\..*?—\s*([۰-۹\d]+:[۰-۹\d]+)–([۰-۹\d]+:[۰-۹\d]+)/gm)].map((m) => [
-    fa(m[1]),
-    fa(m[2]),
-  ]);
+  const { lines, speech, film } = estimate(src);
+  const beats = beatsOf(src);
   const ok = film >= MIN && film <= MAX;
   const label = path.relative(root, file);
   console.log(
-    `${ok ? '✓' : '✗'} ${label.padEnd(26)} ${String(lines.length).padStart(3)} lines · ` +
-      `speech ${mmss(speech)} · film ≈ ${mmss(film)}` +
-      (beats.length ? ` · ${beats.length} beats timed` : ' · beats untimed'),
+    `${ok ? '\u2713' : '\u2717'} ${label.padEnd(26)} ${String(lines).padStart(3)} lines \u00b7 ` +
+      `speech ${mmss(speech)} \u00b7 film \u2248 ${mmss(film)}` +
+      (beats.length ? ` \u00b7 ${beats.length} beats timed` : ' \u00b7 beats untimed'),
   );
   return ok;
 }

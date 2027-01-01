@@ -73,6 +73,16 @@ node studio/cli.mjs sheet renders/master.mp4 --out renders/sheet.png
 - When something is wrong, quote the tool output (error, verify line) and fix it.
 - Keep the numbers: fps, frames, seconds, LUFS.
 
+## The series
+
+`docs/series/` holds a six-episode animated series adapted from the grade-9 book.
+Start at its `INDEX.md` (generated), and read `HANDOFF.md` before writing any
+line of dialogue. Five gates, one command:
+
+```bash
+npm run gates     # vocabulary, runtime budget, voice separation, index drift, engine
+```
+
 ## Repo map
 
 ```
@@ -84,4 +94,5 @@ studio/              render engine: cli.mjs + lib/ + scenes/ + assets/fonts
 templates/project/   scaffold: project.json, shotlist.csv, bible, scenes/main.mjs
 tools/               bootstrap.sh, build-demo.sh
 projects/            real projects (scaffolded, git-ignored renders)
+docs/series/         the six-episode series: bible, voices, screenplays, index
 ```
