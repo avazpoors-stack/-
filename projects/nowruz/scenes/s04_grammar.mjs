@@ -24,7 +24,7 @@ const CARDS = [
     rows: [
       { fa: 'کارهای همیشگی و هر روزه' },
       { fa: 'هر نوروز ما سفره می‌چینیم.', en: 'Every Nowruz we set the table.', hl: ['set'], size: 32 },
-      { fa: 'سارا هر روز تمرین می‌کند.', en: 'Sara practises every day.', hl: ['practises'], size: 32 },
+      { fa: 'سارا با مادرش آشپزی می‌کند.', en: 'Sara cooks with her mother.', hl: ['cooks'], size: 32 },
     ],
   },
   {
@@ -48,7 +48,7 @@ const CARDS = [
       { fa: 'my · your · his · her · our · their', size: 30 },
       { fa: 'این سبزهٔ من است.', en: 'This is my sabzeh.', hl: ['my'], size: 30 },
       { fa: 'آن آینهٔ او (سارا) است.', en: 'That is her mirror.', hl: ['her'], size: 30 },
-      { fa: 'سفرهٔ ما روی میز است.', en: 'Our table is in the yard.', hl: ['Our'], size: 30 },
+      { fa: 'هفت‌سین ما روی میز است.', en: 'Our haft-sin is on the table.', hl: ['Our'], size: 30 },
     ],
   },
 ];

@@ -85,12 +85,12 @@ Prospect 3 (پایهٔ نهم) · درس ۳ «Festivals and Ceremonies» · «ح
 **لوکیشن:** همان کلاس، کمی نزدیک‌تر. فقط آموزگار و کارت‌ها.
 
 - ۴:۲۱ **آموزگار:** سه چیز را با هم ببینیم؛ هر سه از همین داستان آمده‌اند.
-- **کارت ۱ — زمان حال ساده** (۴:۳۹): `Every Nowruz we set the table.` · `Sara practises every day.`
+- **کارت ۱ — زمان حال ساده** (۴:۳۹): `Every Nowruz we set the table.` · `Sara cooks with her mother.`
 - ۴:۵۰ **آموزگار:** حال ساده برای کاری است که هر روز یا هر سال تکرار می‌شود.
 - ۵:۰۱ — مکث خواندن (حلقهٔ «بخوان»، ۳٫۲ ثانیه)
 - **کارت ۲ — منفی** (۵:۰۰): `We don't eat before the candles.` · `She doesn't like fish.`
 - ۵:۰۶ **آموزگار:** for «نه» گفتن، don’t یا doesn’t پیش از فعل می‌آید. doesn’t برای he/she/it است.
-- **کارت ۳ — صفت ملکی** (۵:۲۳): `This is my sabzeh.` · `That is her mirror.` · `Our table is in the yard.`
+- **کارت ۳ — صفت ملکی** (۵:۲۳): `This is my sabzeh.` · `That is her mirror.` · `Our haft-sin is on the table.`
 - ۵:۲۸ **آموزگار:** صفت ملکی می‌گوید چیز مالِ کیست: my، your، her، our …
 - ۵:۴۱ — مکث خواندن دوم
 - ۵:۴۵ **آموزگار:** و در پرسش بله/خیر، صدا بالا می‌رود.
