@@ -144,7 +144,7 @@ export default function s02(t, offset = 0) {
           rows: [
             { fa: 'او (مفرد): فعل + s' },
             { fa: 'مادرم هر نوروز سبزی‌پلو می‌پزد.', en: 'My mother cooks sabzi polo every Nowruz.', hl: ['cooks'], size: 32 },
-            { fa: 'او نمک زیاد نمی‌ریزد.', en: "She doesn't add much salt.", hl: ["doesn't"], size: 32 },
+            { fa: 'او امروز آشپزی نمی‌کند.', en: "She doesn't cook today.", hl: ["doesn't"], size: 32 },
           ],
         })
       : null;
@@ -176,7 +176,7 @@ export default function s02(t, offset = 0) {
           x: 1010,
           y: 560,
           w: 640,
-          text: "She doesn't add much salt.",
+          text: "She doesn't cook today.",
           hl: ["doesn't"],
           state: 'plain',
           t: clamp((lt - T.negative) / 0.5),
