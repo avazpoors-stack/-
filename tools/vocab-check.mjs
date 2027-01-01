@@ -46,15 +46,17 @@ const rows = fs
     // the source column may itself contain commas, so split from the right
     const m = line.match(/^(\d+),(.*),([^,]*),([^,]*)$/);
     if (!m) return null;
-    return { lesson: Number(m[1]), item: m[2].trim().toLowerCase() };
+    return { lesson: Number(m[1]), item: m[2].trim().toLowerCase(), kind: m[3].trim() };
   })
   .filter(Boolean);
 
 /** Every word the season is allowed to speak up to and including `episode`. */
 const allowed = new Set();
+const owed = [];
 for (const r of rows) {
   if (r.lesson > episode) continue;
   allowed.add(r.item);
+  if (r.kind === 'نیازمندِ صفحه') owed.push(r.item);
   // a phrase makes its words available too: "check the timetable" -> check, the, timetable
   for (const w of r.item.split(/[^a-z']+/)) if (w) allowed.add(w);
 }
@@ -79,6 +81,7 @@ function candidates(w) {
   if (IRREGULAR[w]) out.add(IRREGULAR[w]);
   if (w.endsWith("n't")) out.add(w.slice(0, -3));
   if (w.endsWith("'s")) out.add(w.slice(0, -2));
+  for (const suf of ["'m", "'re", "'ve", "'ll", "'d"]) if (w.endsWith(suf)) out.add(w.slice(0, -suf.length));
   if (w.endsWith('ies')) out.add(w.slice(0, -3) + 'y');
   if (w.endsWith('es')) out.add(w.slice(0, -2));
   if (w.endsWith('ed')) {
@@ -120,6 +123,7 @@ lines.forEach((line, i) => {
 });
 
 const label = path.relative(root, path.resolve(root, scriptPath));
+if (owed.length) console.log(`  ⚠ ${owed.length} allowed word(s) still owe a page reference: ${owed.join(', ')}`);
 if (!unknown.size) {
   console.log(`✓ ${label} — every English word is inside the book, up to lesson ${episode}`);
 } else {
