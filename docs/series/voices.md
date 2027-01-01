@@ -185,18 +185,35 @@
 
 | کاراکتر | متنِ دیزاین | کشیده شده | کجا |
 |---|---|---|---|
-| سارا | ✅ | ✅ | `projects/nowruz/scenes/cast.mjs` |
+| سارا | ✅ | ✅ | `projects/series/kit/cast.mjs` (و نسخهٔ ق۳ در `projects/nowruz/scenes/cast.mjs`) |
 | الکس | ✅ | ✅ | همان |
 | مادر | ✅ | ✅ | همان |
 | آموزگار | ✅ | ✅ | همان |
-| رضا | ✅ | ❌ | — |
-| خانم رضایی | ✅ | ❌ | — |
-| مادربزرگ | ✅ | ❌ | — |
+| رضا | ✅ | ✅ | همان — آبی، ۷۲۰، کیفِ دوشی |
+| خانم رضایی | ✅ | ✅ | همان — خاکستری، ۶۹۰، کارتِ نام |
+| مادربزرگ | ✅ | ✅ | همان — چادرِ گل‌دار، ۵۶۰، عینک، خطِ سن |
 | راوی | ✅ (بیرون از صحنه) | — لازم نیست | فقط کارتِ تیتر |
 
-صحنه‌ها: `room`, `kitchen`, `classroom`, `yard` (+ اجزای `stage`, `bunting`, `hyacinth`,
-`steam`, `ground`) ساخته شده‌اند. **لازم و نساخته:** لابی هتل (ق۲)، خیابان/بانک/ایستگاه
-(ق۲ و ق۴)، اتاق کامپیوتر (ق۵)، درمانگاه (ق۶).
+صحنه‌ها، همه ساخته‌شده در `studio/lib/sets.mjs`:
+
+| صحنه | کجای فصل | تابع |
+|---|---|---|
+| اتاقِ سارا | ق۱، ق۵ | `room` |
+| آشپزخانه | ق۱، ق۳ | `kitchen` |
+| کلاس | ق۱، ق۲، ق۵، ق۶ | `classroom` |
+| حیاط | ق۳، ق۶ | `yard` |
+| لابی هتل | ق۲ | `hotelLobby` |
+| خیابان / بانک / ایستگاه | ق۲، ق۴ | `street` |
+| اتاق کامپیوتر | ق۵ | `computerRoom` |
+| درمانگاه | ق۶ | `clinic` |
+| پردهٔ نوروز | ق۳ | `stage` + `nowruzCorner` |
+
+**دیدنِ هر دو شیت** (بدون رندر فیلم):
+
+```bash
+node studio/cli.mjs still projects/series/kit/scenes/cast-sheet.mjs --time 1.2 --out renders/cast-sheet.png
+node studio/cli.mjs still projects/series/kit/scenes/sets-sheet.mjs --time 1.2 --out renders/sets-sheet.png
+```
 
 ---
 

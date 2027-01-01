@@ -405,3 +405,247 @@ export function nowruzCorner({ x = 1180, y = 900, s = 1.1, t = 0 }) {
 export function stage(back, ...layers) {
   return g({}, back, ...layers.filter(Boolean));
 }
+
+/* ============================== the series' world ========================== */
+/* Four locations the season needed and the pilot never had: a hotel lobby, a
+   street with a bank and a bus stop, a computer room, and a clinic. Same three
+   planes, same directional light from the left, same flat palette, so an
+   episode shot in the lobby still belongs to the same series as the yard.      */
+
+/** ق۲ — the hotel lobby: reception on the right, a guest sitting on the left. */
+export function hotelLobby({ t = 0, width = 1920, depth = 780, actors = '', front = '' } = {}) {
+  const warm = 0.5 + Math.sin(t * 0.6) * 0.04;
+  return g(
+    {},
+    el('defs', {},
+      linearGradient('lobWall', [[0, '#EFE3CE'], [1, '#DCC9AC']], { x1: 0, y1: 0, x2: 0, y2: 1 }),
+      linearGradient('lobCarpet', [[0, '#7E3B44'], [1, '#5E2A33']], { x1: 0, y1: 0, x2: 0, y2: 1 })),
+    rect({ x: 0, y: 0, width, height: depth, fill: 'url(#lobWall)' }),
+    // two pilasters, so the wall reads as architecture and not as paper
+    [380, 1120].map((x) => g({},
+      rect({ x, y: 0, width: 54, height: depth, fill: '#E3D2B6' }),
+      rect({ x: x + 8, y: 0, width: 12, height: depth, fill: '#F3E7D2', opacity: 0.8 }),
+      rect({ x, y: 560, width: 54, height: 16, fill: '#C9B48F' }),
+    )),
+    // window with the city behind it, left of frame
+    windowFrame({ x: 120, y: 150, w: 330, h: 300, t, skyA: '#A9D8F0', skyB: '#EAF7FD', curtain: '#F0DCC0' }),
+    // the hotel's name, in the book's own simple English, above the desk
+    g({},
+      rect({ x: 1180, y: 96, width: 300, height: 92, rx: 10, fill: '#3E4C7A' }),
+      text({ x: 1330, y: 152, size: 52, weight: 700, fill: '#F6E7C8', children: 'HOTEL', rtl: false, letterSpacing: 6 }),
+      rect({ x: 1160, y: 182, width: 340, height: 8, rx: 4, fill: '#C9A961', opacity: 0.9 }),
+    ),
+    // pendant lamp
+    g({},
+      path('M 820 0 L 820 120', { fill: 'none', stroke: '#8A6A4A', strokeWidth: 4 }),
+      path('M 746 210 Q 820 96 894 210 Z', { fill: '#C9A961' }),
+      ellipse({ cx: 820, cy: 214, rx: 74, ry: 12, fill: '#FFE9B8', opacity: warm * 0.9 }),
+    ),
+    // potted palm to the right of the desk
+    g({},
+      ellipse({ cx: 1730, cy: 700, rx: 74, ry: 16, fill: '#8A6A4A' }),
+      path('M 1690 700 L 1702 604 L 1758 604 L 1770 700 Z', { fill: '#B4674A' }),
+      [0, 1, 2, 3, 4].map((i) =>
+        path(`M 1730 604 Q ${1700 + i * 22} ${520 - i * 26} ${1716 + i * 30} ${452 + i * 8}`,
+          { fill: 'none', stroke: i % 2 ? '#4F8C4A' : '#3F7A3C', strokeWidth: 9, strokeLinecap: 'round', opacity: 0.95 }),
+      ),
+    ),
+    actors,
+    // the reception desk — MID plane, actors stand behind it
+    g({},
+      rect({ x: 980, y: 640, width: 700, height: 240, fill: '#B5836B' }),
+      rect({ x: 966, y: 606, width: 728, height: 44, rx: 8, fill: '#E9DCC6' }),
+      rect({ x: 966, y: 640, width: 728, height: 12, fill: '#8E6046', opacity: 0.7 }),
+      [1080, 1260, 1440].map((x) => rect({ x, y: 664, width: 150, height: 130, rx: 6, fill: '#A1715A', opacity: 0.55 })),
+      // brass bell + key rack behind
+      ellipse({ cx: 1032, cy: 600, rx: 22, ry: 12, fill: '#C9A961' }),
+      path('M 1012 600 Q 1032 578 1052 600', { fill: '#E4C87E' }),
+    ),
+    // key rack on the left wall — never behind a head, or the clerk looks seated on it
+    g({},
+      rect({ x: 560, y: 250, width: 380, height: 200, rx: 8, fill: '#8E6046', opacity: 0.35 }),
+      [0, 1, 2].map((r) => [0, 1, 2, 3, 4].map((c) =>
+        g({},
+          rect({ x: 588 + c * 72, y: 282 + r * 56, width: 52, height: 28, rx: 4, fill: '#F3E7D2', opacity: 0.9 }),
+          circle({ cx: 614 + c * 72, cy: 296 + r * 56, r: 3, fill: '#7E5B3C' }),
+        ),
+      )),
+    ),
+    ground({ width, depth, light: '#E6D6BC', dark: '#BCA98B' }),
+    // carpet runner
+    path(`M 0 ${820} L ${width} ${820} L ${width} 1080 L 0 1080 Z`, { fill: 'url(#lobCarpet)', opacity: 0.5 }),
+    [0, 1, 2, 3, 4, 5].map((i) =>
+      path(`M ${i * 330 + 40} 900 q 60 -26 120 0 q 60 26 120 0`, { fill: 'none', stroke: '#C9A961', strokeWidth: 3, opacity: 0.28 }),
+    ),
+    // luggage trolley waiting by the desk
+    g({},
+      rect({ x: 380, y: 660, width: 190, height: 110, rx: 12, fill: '#5B6B7C' }),
+      rect({ x: 400, y: 690, width: 60, height: 50, rx: 6, fill: '#7C8B99' }),
+      circle({ cx: 404, cy: 780, r: 13, fill: '#3A424B' }),
+      circle({ cx: 546, cy: 780, r: 13, fill: '#3A424B' }),
+      path('M 380 660 L 340 560', { fill: 'none', stroke: '#A9B4BE', strokeWidth: 8, strokeLinecap: 'round' }),
+    ),
+    front,
+  );
+}
+
+/** ق۲ و ق۴ — the street: bank and cash machine on one side, bus stop on the other. */
+export function street({ t = 0, width = 1920, depth = 720, actors = '', front = '', sign = 'BANK' } = {}) {
+  const sky = 0.5 + Math.sin(t * 0.5) * 0.05;
+  return g(
+    {},
+    el('defs', {},
+      linearGradient('stSky', [[0, '#9FD4EE'], [1, '#ECF7FC']], { x1: 0, y1: 0, x2: 0, y2: 1 }),
+      linearGradient('stWalk', [[0, '#D6CBB8'], [1, '#B9AC96']], { x1: 0, y1: 0, x2: 0, y2: 1 })),
+    rect({ x: 0, y: 0, width, height: depth, fill: 'url(#stSky)' }),
+    // three facades of different heights, the middle one is the bank
+    g({},
+      rect({ x: 0, y: 210, width: 520, height: depth - 210, fill: '#C9B7A0' }),
+      [0, 1, 2].map((r) => [0, 1, 2, 3].map((c) =>
+        rect({ x: 60 + c * 110, y: 260 + r * 130, width: 74, height: 92, rx: 4, fill: '#E7DCC8', opacity: 0.85 }))),
+    ),
+    g({},
+      rect({ x: 560, y: 130, width: 720, height: depth - 130, fill: '#D8CDB9' }),
+      rect({ x: 560, y: 130, width: 720, height: 26, fill: '#B7A98E' }),
+      // the sign
+      rect({ x: 700, y: 176, width: 440, height: 96, rx: 8, fill: '#2F4A6B' }),
+      text({ x: 920, y: 240, size: 54, weight: 700, fill: '#F2E6C9', children: sign, rtl: false, letterSpacing: 5 }),
+      // the cash machine
+      rect({ x: 1120, y: 520, width: 132, height: 230, rx: 10, fill: '#3E4A55' }),
+      rect({ x: 1136, y: 542, width: 100, height: 74, rx: 6, fill: '#7FD1C0', opacity: 0.55 + sky * 0.2 }),
+      rect({ x: 1160, y: 640, width: 52, height: 8, rx: 4, fill: '#C9D4DC' }),
+      rect({ x: 1160, y: 662, width: 52, height: 8, rx: 4, fill: '#C9D4DC' }),
+      rect({ x: 1150, y: 750, width: 74, height: 12, rx: 6, fill: '#2B333B' }),
+      // door + windows
+      rect({ x: 660, y: 560, width: 120, height: 160, rx: 6, fill: '#8FA6B8' }),
+      rect({ x: 860, y: 560, width: 180, height: 110, rx: 6, fill: '#9FB6C6', opacity: 0.9 }),
+    ),
+    g({},
+      rect({ x: 1300, y: 250, width: 620, height: depth - 250, fill: '#C3B49C' }),
+      [0, 1, 2].map((r) => [0, 1, 2].map((c) =>
+        rect({ x: 1330 + c * 190, y: 300 + r * 136, width: 130, height: 96, rx: 4, fill: '#E5DAC4', opacity: 0.8 }))),
+    ),
+    // sidewalk + kerb — FLOOR first, then whoever stands on it
+    ground({ width, depth, light: '#DCD2BF', dark: '#B4A88F' }),
+    rect({ x: 0, y: 1004, width, height: 76, fill: '#8F8878' }),
+    [0, 1, 2, 3, 4, 5, 6, 7].map((i) => rect({ x: i * 240 + 30, y: 1024, width: 160, height: 6, rx: 3, fill: '#C9C2B2', opacity: 0.7 })),
+    actors,
+    // bus stop sign, right of frame
+    g({},
+      path('M 1690 1000 L 1690 640', { fill: 'none', stroke: '#7A8188', strokeWidth: 10 }),
+      rect({ x: 1596, y: 560, width: 188, height: 96, rx: 10, fill: '#2F7D74' }),
+      circle({ cx: 1640, cy: 608, r: 20, fill: '#F2E6C9' }),
+      text({ x: 1712, y: 618, size: 26, weight: 700, fill: '#F2E6C9', children: 'BUS', rtl: false }),
+    ),
+    front,
+  );
+}
+
+/** ق۵ — the computer room: two rows of desks, screens glowing, blinds half shut. */
+export function computerRoom({ t = 0, width = 1920, depth = 760, actors = '', front = '' } = {}) {
+  const flick = 0.86 + Math.sin(t * 2.4) * 0.04 + Math.sin(t * 7.1) * 0.02;
+  const screen = (x, y, w, h, hue) =>
+    g({},
+      rect({ x: x - 8, y: y - 8, width: w + 16, height: h + 16, rx: 8, fill: '#3B4149' }),
+      rect({ x, y, width: w, height: h, rx: 4, fill: hue, opacity: flick }),
+      [0, 1, 2, 3].map((i) => rect({ x: x + 12, y: y + 14 + i * 18, width: w * (0.3 + i * 0.14), height: 6, rx: 3, fill: '#F4FBFF', opacity: 0.55 })),
+      rect({ x: x + w / 2 - 16, y: y + h + 8, width: 32, height: 26, fill: '#2F353C' }),
+      rect({ x: x + w / 2 - 60, y: y + h + 34, width: 120, height: 10, rx: 5, fill: '#2F353C' }),
+    );
+  return g(
+    {},
+    el('defs', {},
+      linearGradient('crWall', [[0, '#E4E7E3'], [1, '#CFD6D2']], { x1: 0, y1: 0, x2: 0, y2: 1 })),
+    rect({ x: 0, y: 0, width, height: depth, fill: 'url(#crWall)' }),
+    // blinds
+    [0, 1, 2, 3, 4, 5, 6, 7].map((i) =>
+      rect({ x: 1380, y: 90 + i * 34, width: 420, height: 20, rx: 4, fill: '#EFF3F0', opacity: 0.95 }),
+    ),
+    rect({ x: 1368, y: 76, width: 444, height: 16, rx: 8, fill: '#B9C2BD' }),
+    // whiteboard with a podcast checklist
+    g({},
+      rect({ x: 120, y: 120, width: 620, height: 300, rx: 8, fill: '#F7F8F5' }),
+      rect({ x: 120, y: 120, width: 620, height: 300, rx: 8, fill: 'none', stroke: '#C3CBC6', strokeWidth: 6 }),
+      [0, 1, 2, 3].map((i) =>
+        g({},
+          circle({ cx: 168, cy: 190 + i * 56, r: 9, fill: 'none', stroke: '#7E8A85', strokeWidth: 4 }),
+          rect({ x: 200, y: 184 + i * 56, width: 380 - i * 44, height: 7, rx: 3, fill: '#8E9995', opacity: 0.75 }),
+        ),
+      ),
+      rect({ x: 560, y: 330, width: 120, height: 8, rx: 4, fill: '#8E9995', opacity: 0.5 }),
+    ),
+    actors,
+    // back row, smaller, then the front row — depth without a second floor line
+    g({},
+      rect({ x: 300, y: 470, width: 1240, height: 20, rx: 5, fill: '#C2AC8E' }),
+      [0, 1, 2, 3].map((i) =>
+        g({ transform: `translate(${330 + i * 320} 470) scale(0.72) translate(0 -150)` },
+          screen(0, 0, 190, 126, '#BFE7F5')),
+      ),
+    ),
+    g({},
+      rect({ x: 160, y: 700, width: 1560, height: 26, rx: 6, fill: '#B79E7D' }),
+      rect({ x: 200, y: 726, width: 22, height: 180, fill: '#A98F6F' }),
+      rect({ x: 1658, y: 726, width: 22, height: 180, fill: '#A98F6F' }),
+      [0, 1, 2, 3].map((i) => screen(240 + i * 380, 566, 200, 132, '#9FE3D8')),
+    ),
+    ground({ width, depth, light: '#DDE2DA', dark: '#B6BDB4' }),
+    // chairs, front row only, tucked under the desk
+    [240, 620, 1000, 1380].map((x) =>
+      g({},
+        rect({ x: x + 40, y: 690, width: 120, height: 26, rx: 9, fill: '#4E5A62' }),
+        rect({ x: x + 74, y: 716, width: 18, height: 96, fill: '#39434A' }),
+        circle({ cx: x + 100, cy: 826, r: 28, fill: '#39434A', opacity: 0.32 }),
+      ),
+    ),
+    front,
+  );
+}
+
+/** ق۶ — the clinic: bed, cabinet, green cross, and one very calm wall. */
+export function clinic({ t = 0, width = 1920, depth = 760, actors = '', front = '' } = {}) {
+  const pulse = 0.72 + Math.sin(t * 1.6) * 0.08;
+  return g(
+    {},
+    el('defs', {},
+      linearGradient('clWall', [[0, '#E8F1EC'], [1, '#D2E2DA']], { x1: 0, y1: 0, x2: 0, y2: 1 })),
+    rect({ x: 0, y: 0, width, height: depth, fill: 'url(#clWall)' }),
+    // dado rail, the universal sign of an institution
+    rect({ x: 0, y: 560, width, height: 14, fill: '#B9CFC5' }),
+    rect({ x: 0, y: 574, width, height: depth - 574, fill: '#DDEAE3' }),
+    windowFrame({ x: 1320, y: 130, w: 380, h: 300, t, skyA: '#B7E0F2', skyB: '#EFF9FD', curtain: '#E4F0EA', strength: 0.8 }),
+    // green cross, the one wordless sign everybody reads
+    g({},
+      rect({ x: 1020, y: 236, width: 150, height: 52, rx: 8, fill: '#3F9E6E', opacity: pulse }),
+      rect({ x: 1069, y: 187, width: 52, height: 150, rx: 8, fill: '#3F9E6E', opacity: pulse }),
+    ),
+    // medicine cabinet
+    g({},
+      rect({ x: 150, y: 330, width: 300, height: 300, rx: 10, fill: '#F2F7F4' }),
+      rect({ x: 150, y: 330, width: 300, height: 300, rx: 10, fill: 'none', stroke: '#C4D6CD', strokeWidth: 6 }),
+      rect({ x: 296, y: 330, width: 6, height: 300, fill: '#C4D6CD' }),
+      [0, 1, 2].map((i) => g({},
+        rect({ x: 176, y: 366 + i * 82, width: 96, height: 46, rx: 5, fill: '#E7EFEA' }),
+        rect({ x: 322, y: 366 + i * 82, width: 96, height: 46, rx: 5, fill: '#E7EFEA' }),
+      )),
+    ),
+    actors,
+    // examination bed, MID plane
+    g({},
+      rect({ x: 900, y: 610, width: 620, height: 44, rx: 12, fill: '#8FB8AE' }),
+      rect({ x: 900, y: 654, width: 620, height: 96, fill: '#C9DCD4' }),
+      rect({ x: 916, y: 566, width: 150, height: 52, rx: 10, fill: '#F3F8F5' }),
+      [960, 1200, 1440].map((x) => rect({ x, y: 750, width: 16, height: 60, fill: '#8FA6A0' })),
+      rect({ x: 900, y: 596, width: 620, height: 10, rx: 5, fill: '#F3F8F5' }),
+    ),
+    ground({ width, depth, light: '#E3EDE6', dark: '#BCCBC3' }),
+    // the folding screen
+    g({},
+      rect({ x: 1600, y: 470, width: 30, height: 320, fill: '#B9CFC5' }),
+      rect({ x: 1650, y: 470, width: 30, height: 320, fill: '#B9CFC5' }),
+      rect({ x: 1600, y: 470, width: 210, height: 300, fill: '#EAF2EE' }),
+      rect({ x: 1600, y: 470, width: 210, height: 300, fill: 'none', stroke: '#C4D6CD', strokeWidth: 5 }),
+    ),
+    front,
+  );
+}
